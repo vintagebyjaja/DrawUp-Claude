@@ -230,7 +230,9 @@ internal sealed class Builder(Document doc, Geometry data)
         var outline = new CurveArray();
         var edges = Loop(input.Loop).ToList();
         foreach (var edge in edges) outline.Append(edge);
-        var roof = doc.Create.NewFootPrintRoof(outline, deck, type, out var mapping);
+        // The Revit factory requires an initialized mapping despite the out signature.
+        var mapping = new ModelCurveArray();
+        var roof = doc.Create.NewFootPrintRoof(outline, deck, type, out mapping);
         roof.get_Parameter(BuiltInParameter.ROOF_LEVEL_OFFSET_PARAM).Set(input.Z);
         doc.Regenerate();
         if (input.Slope != 0)
