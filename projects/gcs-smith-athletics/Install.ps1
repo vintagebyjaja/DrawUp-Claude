@@ -5,14 +5,22 @@ $ErrorActionPreference = 'Stop'
 if (!(Test-Path (Join-Path $RevitPath 'RevitAPI.dll'))) {
     throw 'Revit 2026 was not found. Supply its installation directory using -RevitPath.'
 }
-if (!(Get-Command dotnet -ErrorAction SilentlyContinue)) {
-    throw 'Install the Microsoft .NET 8 SDK and run Install.ps1 again.'
-}
 $install = Join-Path $env:APPDATA 'Autodesk\Revit\Addins\2026'
 $assemblyDir = Join-Path $install 'SmithExisting'
-$project = Join-Path $PSScriptRoot 'SmithExisting.csproj'
-dotnet build $project -c Release -o $assemblyDir "-p:RevitPath=$RevitPath"
-if ($LASTEXITCODE -ne 0) { throw 'The add-in build failed.' }
+$compiled = Join-Path $PSScriptRoot 'precompiled\SmithExisting.dll'
+if (Test-Path -LiteralPath $compiled -PathType Leaf) {
+    New-Item -ItemType Directory -Path $assemblyDir -Force | Out-Null
+    $installedDll = Join-Path $assemblyDir 'SmithExisting.dll'
+    Copy-Item -LiteralPath $compiled -Destination $installedDll -Force
+    Unblock-File -LiteralPath $installedDll
+} else {
+    if (!(Get-Command dotnet -ErrorAction SilentlyContinue) -or !(dotnet --list-sdks)) {
+        throw 'Download the full SmithExisting.zip with the precompiled add-in, or install the Microsoft .NET 8 SDK to build from source.'
+    }
+    $project = Join-Path $PSScriptRoot 'SmithExisting.csproj'
+    dotnet build $project -c Release -o $assemblyDir "-p:RevitPath=$RevitPath"
+    if ($LASTEXITCODE -ne 0) { throw 'The add-in build failed.' }
+}
 $assembly = [System.Security.SecurityElement]::Escape((Join-Path $assemblyDir 'SmithExisting.dll'))
 @"
 <?xml version="1.0" encoding="utf-8"?>

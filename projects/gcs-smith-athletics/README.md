@@ -5,7 +5,7 @@ This package reconstructs the pool, terrace and locker-room addition at Ben L. S
 ## Run once in Revit 2026
 
 1. Download this folder from the `gcs-smith-athletics` branch. If downloading the repository as a ZIP, extract it first and open `projects/gcs-smith-athletics`.
-2. With Revit closed, install the **.NET 8 SDK** and **Revit 2026 US English Imperial family content** if needed. Open PowerShell in this folder and run:
+2. With Revit closed, install **Revit 2026 US English Imperial family content** if needed. Open PowerShell in this folder and run:
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File .\Install.ps1
@@ -14,7 +14,7 @@ This package reconstructs the pool, terrace and locker-room addition at Ben L. S
 3. Open Revit 2026 and start a blank project with the US Imperial Architectural template. Choose **Add-Ins → External Tools → Build Smith Existing Conditions** and select where to save the RVT. Save in a new location for the first verification run.
 4. Open the **Smith – Existing** floor plan, roof plan, four exterior views and 3D view. Open the **Smith – Demolition Plan** and **Smith – New Construction Plan** to verify the phase filters. Review the opening marks and the uncertainties table before using the model for renovation documentation.
 
-The add-in reads embedded coordinates and creates all included elements automatically. The installer builds against your installed Revit assemblies. No Python or extra plug-in is required to build the model. If Autodesk family files are installed outside the standard library, set the user environment variable `SMITH_REVIT_CONTENT` to that folder and restart Revit. Missing stock content is reported by family name and the model transaction is rolled back. Door and window sizes are selected programmatically. Standard stock families are used to represent glazed, storefront and overhead openings where available, with generic fallbacks documented below.
+The add-in reads embedded coordinates and creates all included elements automatically. The ZIP includes a precompiled add-in, so its installer does not require the .NET SDK. For a custom source build, remove the bundled precompiled DLL and install the .NET 8 SDK. No Python or extra plug-in is required to build the model. If Autodesk family files are installed outside the standard library, set the user environment variable `SMITH_REVIT_CONTENT` to that folder and restart Revit. Missing stock content is reported by family name and the model transaction is rolled back. Door and window sizes are selected programmatically. Standard stock families are used to represent glazed, storefront and overhead openings where available, with generic fallbacks documented below.
 
 ## Package contents
 
