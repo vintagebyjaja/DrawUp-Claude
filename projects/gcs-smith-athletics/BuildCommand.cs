@@ -72,17 +72,26 @@ internal sealed class Builder(Document doc, Geometry data)
 
     public void Run()
     {
-        if (Collect<Wall>().Any() || Collect<Floor>().Any() || Collect<RoofBase>().Any()
-            || Collect<Ceiling>().Any() || Collect<FamilyInstance>().Any()
-            || Collect<Level>().Any(level => level.Name == "Smith – Existing Deck"))
-            throw new InvalidOperationException("Use a fresh architectural project. The command only runs on an empty model.");
+        if (Collect<Level>().Any(level => level.Name == "Smith – Existing Deck"))
+            throw new InvalidOperationException("This document already contains the Smith model. Open a new project to run the build again.");
+
+        var types = new[] { typeof(Wall), typeof(Floor), typeof(RoofBase), typeof(Ceiling) };
+        var firstModeledElement = new FilteredElementCollector(doc)
+            .WhereElementIsNotElementType()
+            .WherePasses(new ElementMulticlassFilter(types))
+            .FirstElement();
+        if (firstModeledElement is not null)
+            throw new InvalidOperationException($"Start a new project without building geometry. Found {firstModeledElement.GetType().Name} ({firstModeledElement.Id}).");
 
         using var transaction = new Transaction(doc, "Build Smith existing conditions");
         transaction.Start();
         try
         {
-            existing = Collect<Phase>().Single(phase => phase.Name == "Existing");
-            future = Collect<Phase>().Single(phase => phase.Name == "New Construction");
+            var phases = doc.Phases.Cast<Phase>().ToArray();
+            existing = phases.FirstOrDefault(phase => phase.Name == "Existing")
+                ?? throw new InvalidOperationException("The project needs a phase named Existing.");
+            future = phases.FirstOrDefault(phase => phase.Name == "New Construction")
+                ?? throw new InvalidOperationException("The project needs a phase named New Construction.");
             deck = Level.Create(doc, data.DeckElevation);
             deck.Name = "Smith – Existing Deck";
             foreach (var input in data.Walls) AddWall(input);
