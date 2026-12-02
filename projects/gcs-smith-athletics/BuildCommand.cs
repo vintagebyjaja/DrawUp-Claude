@@ -126,9 +126,16 @@ internal sealed class Builder(Document doc, Geometry data)
 
     private static void SetThickness(HostObjAttributes type, double thickness, MaterialFunctionAssignment function)
     {
-        var material = ElementId.InvalidElementId;
-        var layer = new CompoundStructureLayer(thickness, function, material);
-        type.SetCompoundStructure(CompoundStructure.CreateSimpleCompoundStructure(new[] { layer }));
+        // Start with the duplicated type's category-specific edge settings.
+        using var structure = type.GetCompoundStructure()
+            ?? throw new InvalidOperationException($"{type.Name} has no compound structure.");
+        var endCap = structure.EndCap;
+        var openingWrapping = structure.OpeningWrapping;
+        var layer = new CompoundStructureLayer(thickness, function, ElementId.InvalidElementId);
+        structure.SetLayers(new[] { layer });
+        if (structure.EndCap != endCap) structure.EndCap = endCap;
+        if (structure.OpeningWrapping != openingWrapping) structure.OpeningWrapping = openingWrapping;
+        type.SetCompoundStructure(structure);
     }
 
     private void AddWall(WallData input)

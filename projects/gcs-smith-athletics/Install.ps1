@@ -2,6 +2,9 @@ param(
     [string]$RevitPath = "$env:ProgramFiles\Autodesk\Revit 2026"
 )
 $ErrorActionPreference = 'Stop'
+if (Get-Process -Name Revit -ErrorAction SilentlyContinue) {
+    throw 'Save your work and exit all Revit windows before updating the add-in. Then rerun this installer.'
+}
 if (!(Test-Path (Join-Path $RevitPath 'RevitAPI.dll'))) {
     throw 'Revit 2026 was not found. Supply its installation directory using -RevitPath.'
 }
