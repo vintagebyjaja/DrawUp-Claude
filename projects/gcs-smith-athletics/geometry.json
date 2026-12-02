@@ -1,0 +1,1755 @@
+{
+  "units": "feet",
+  "axes": "X east, Y north, Z above deck",
+  "deckElevation": 829.5833333333334,
+  "walls": [
+    {
+      "id": "P1",
+      "a": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "b": [
+        94.25,
+        0.3333333333333333
+      ],
+      "kind": "Precast 8 in",
+      "height": 19.117717107902127,
+      "endHeight": 19.117717107902127,
+      "base": 0,
+      "source": "A-2 A-3 A-8 Smith elevations"
+    },
+    {
+      "id": "P2",
+      "a": [
+        94.25,
+        0.3333333333333333
+      ],
+      "b": [
+        94.25,
+        98.33333333333333
+      ],
+      "kind": "Precast 8 in",
+      "height": 19.117717107902127,
+      "endHeight": 26.164046831127155,
+      "base": 0,
+      "source": "A-2 A-3 A-8 Smith elevations"
+    },
+    {
+      "id": "P3",
+      "a": [
+        94.25,
+        98.33333333333333
+      ],
+      "b": [
+        71.39583333333333,
+        98.33333333333333
+      ],
+      "kind": "Precast 8 in",
+      "height": 26.164046831127155,
+      "endHeight": 26.164046831127155,
+      "base": 0,
+      "source": "A-2 A-3 A-8 Smith elevations"
+    },
+    {
+      "id": "P4",
+      "a": [
+        71.39583333333333,
+        98.33333333333333
+      ],
+      "b": [
+        71.39583333333333,
+        138.16666666666666
+      ],
+      "kind": "Precast 8 in",
+      "height": 26.164046831127155,
+      "endHeight": 29.028116225431205,
+      "base": 0,
+      "source": "A-2 A-3 A-8 Smith elevations"
+    },
+    {
+      "id": "P5",
+      "a": [
+        71.39583333333333,
+        138.16666666666666
+      ],
+      "b": [
+        0.3333333333333333,
+        138.16666666666666
+      ],
+      "kind": "Precast 8 in",
+      "height": 29.028116225431205,
+      "endHeight": 29.028116225431205,
+      "base": 0,
+      "source": "A-2 A-3 A-8 Smith elevations"
+    },
+    {
+      "id": "P6",
+      "a": [
+        0.3333333333333333,
+        138.16666666666666
+      ],
+      "b": [
+        0.3333333333333333,
+        0.3333333333333333
+      ],
+      "kind": "Precast 8 in",
+      "height": 29.028116225431205,
+      "endHeight": 19.117717107902127,
+      "base": 0,
+      "source": "A-2 A-3 A-8 Smith elevations"
+    },
+    {
+      "id": "L1",
+      "a": [
+        12.8145,
+        -45.3333
+      ],
+      "b": [
+        90.1593,
+        -45.3333
+      ],
+      "kind": "Brick and CMU 12 in",
+      "height": 10.000000347222223,
+      "endHeight": 10.000000347222223,
+      "base": 0,
+      "source": "A-2 A-8 Smith elevations"
+    },
+    {
+      "id": "L2",
+      "a": [
+        90.1593,
+        -45.3333
+      ],
+      "b": [
+        90.1593,
+        0.3333333333333333
+      ],
+      "kind": "Brick and CMU 12 in",
+      "height": 10.000000347222223,
+      "endHeight": 10.475694444444445,
+      "base": 0,
+      "source": "A-2 A-8 Smith elevations"
+    },
+    {
+      "id": "L3",
+      "a": [
+        12.8145,
+        -45.3333
+      ],
+      "b": [
+        12.8145,
+        0.3333333333333333
+      ],
+      "kind": "Brick and CMU 12 in",
+      "height": 10,
+      "endHeight": 10.472222222222221,
+      "base": 0,
+      "source": "A-2 / A-8"
+    },
+    {
+      "id": "I01",
+      "a": [
+        18.1539,
+        -45.3333
+      ],
+      "b": [
+        18.1539,
+        -26.4688
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I02",
+      "a": [
+        18.1539,
+        -26.4688
+      ],
+      "b": [
+        18.1539,
+        0.0
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I03",
+      "a": [
+        18.1539,
+        -31.2946
+      ],
+      "b": [
+        31.7312,
+        -31.2946
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I04",
+      "a": [
+        31.7312,
+        -31.2946
+      ],
+      "b": [
+        71.8528,
+        -31.2946
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I05",
+      "a": [
+        71.8528,
+        -45.3333
+      ],
+      "b": [
+        71.8528,
+        -31.2946
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I06",
+      "a": [
+        33.2567,
+        -45.3333
+      ],
+      "b": [
+        33.2567,
+        -31.2946
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I07",
+      "a": [
+        33.2567,
+        -37.729
+      ],
+      "b": [
+        43.6304,
+        -37.729
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I08",
+      "a": [
+        43.6304,
+        -45.3333
+      ],
+      "b": [
+        43.6304,
+        -31.2946
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I09",
+      "a": [
+        18.1539,
+        -26.4688
+      ],
+      "b": [
+        64.5302,
+        -26.4688
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I10",
+      "a": [
+        64.5302,
+        -26.4688
+      ],
+      "b": [
+        64.5302,
+        -21.7892
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I11",
+      "a": [
+        53.5464,
+        -21.7892
+      ],
+      "b": [
+        90.1593,
+        -21.7892
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I12",
+      "a": [
+        53.5464,
+        -21.7892
+      ],
+      "b": [
+        53.5464,
+        0.0
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I13",
+      "a": [
+        70.1747,
+        -21.7892
+      ],
+      "b": [
+        70.1747,
+        0.0
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I14",
+      "a": [
+        80.8535,
+        -21.7892
+      ],
+      "b": [
+        80.8535,
+        0.0
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I15",
+      "a": [
+        70.1747,
+        -11.2602
+      ],
+      "b": [
+        80.8535,
+        -11.2602
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I16",
+      "a": [
+        22.8831,
+        -16.8172
+      ],
+      "b": [
+        22.8831,
+        0.0
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I17",
+      "a": [
+        22.8831,
+        -16.8172
+      ],
+      "b": [
+        53.5464,
+        -16.8172
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I18",
+      "a": [
+        33.8669,
+        -16.8172
+      ],
+      "b": [
+        33.8669,
+        0.0
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I19",
+      "a": [
+        50.1902,
+        -26.4688
+      ],
+      "b": [
+        50.1902,
+        -21.7892
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I20",
+      "a": [
+        42.8676,
+        -26.4688
+      ],
+      "b": [
+        42.8676,
+        -16.8172
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I21",
+      "a": [
+        34.0195,
+        -26.4688
+      ],
+      "b": [
+        34.0195,
+        -16.8172
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "I22",
+      "a": [
+        38.291,
+        -37.729
+      ],
+      "b": [
+        38.291,
+        -31.2946
+      ],
+      "kind": "CMU 8 in",
+      "height": 10,
+      "endHeight": 10,
+      "base": 0,
+      "source": "A-2 registered photo"
+    },
+    {
+      "id": "O1",
+      "a": [
+        0.3333333333333333,
+        128.16666666666666
+      ],
+      "b": [
+        8.333333333333334,
+        128.16666666666666
+      ],
+      "kind": "Partition 4 in",
+      "height": 8,
+      "endHeight": 8,
+      "base": 0,
+      "source": "A-3 A-8"
+    },
+    {
+      "id": "O2",
+      "a": [
+        8.333333333333334,
+        128.16666666666666
+      ],
+      "b": [
+        8.333333333333334,
+        138.16666666666666
+      ],
+      "kind": "Partition 4 in",
+      "height": 8,
+      "endHeight": 8,
+      "base": 0,
+      "source": "A-3 A-8"
+    },
+    {
+      "id": "B1-1",
+      "a": [
+        9,
+        25.5
+      ],
+      "b": [
+        42.083333333333336,
+        25.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -5.0,
+      "bottomB": -6.0
+    },
+    {
+      "id": "B1-2",
+      "a": [
+        42.083333333333336,
+        25.5
+      ],
+      "b": [
+        51,
+        25.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -6.0,
+      "bottomB": -5.787698412698413
+    },
+    {
+      "id": "B1-3",
+      "a": [
+        51,
+        25.5
+      ],
+      "b": [
+        84.08333333333333,
+        25.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -5.787698412698413,
+      "bottomB": -5.0
+    },
+    {
+      "id": "B2-1",
+      "a": [
+        84.08333333333333,
+        25.5
+      ],
+      "b": [
+        84.08333333333333,
+        85.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -5.0,
+      "bottomB": -5.0
+    },
+    {
+      "id": "B3-1",
+      "a": [
+        84.08333333333333,
+        85.5
+      ],
+      "b": [
+        51,
+        85.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -5.0,
+      "bottomB": -5.787698412698413
+    },
+    {
+      "id": "B4-1",
+      "a": [
+        51,
+        85.5
+      ],
+      "b": [
+        51,
+        104.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -5.787698412698413,
+      "bottomB": -10.668792517006803
+    },
+    {
+      "id": "B4-2",
+      "a": [
+        51,
+        104.5
+      ],
+      "b": [
+        51,
+        113.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -10.668792517006803,
+      "bottomB": -11.5562641723356
+    },
+    {
+      "id": "B4-3",
+      "a": [
+        51,
+        113.5
+      ],
+      "b": [
+        51,
+        119.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -11.5562641723356,
+      "bottomB": -12.0
+    },
+    {
+      "id": "B5-1",
+      "a": [
+        51,
+        119.5
+      ],
+      "b": [
+        42.083333333333336,
+        119.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -12.0,
+      "bottomB": -12.0
+    },
+    {
+      "id": "B5-2",
+      "a": [
+        42.083333333333336,
+        119.5
+      ],
+      "b": [
+        9,
+        119.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -12.0,
+      "bottomB": -12.0
+    },
+    {
+      "id": "B6-1",
+      "a": [
+        9,
+        119.5
+      ],
+      "b": [
+        9,
+        113.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -12.0,
+      "bottomB": -11.5
+    },
+    {
+      "id": "B6-2",
+      "a": [
+        9,
+        113.5
+      ],
+      "b": [
+        9,
+        104.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -11.5,
+      "bottomB": -10.5
+    },
+    {
+      "id": "B6-3",
+      "a": [
+        9,
+        104.5
+      ],
+      "b": [
+        9,
+        85.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -10.5,
+      "bottomB": -5.0
+    },
+    {
+      "id": "B6-4",
+      "a": [
+        9,
+        85.5
+      ],
+      "b": [
+        9,
+        25.5
+      ],
+      "kind": "Pool concrete 8 in",
+      "height": 0,
+      "endHeight": 0,
+      "base": 0,
+      "source": "A-3 A-8",
+      "bottomA": -5.0,
+      "bottomB": -5.0
+    },
+    {
+      "id": "C1",
+      "a": [
+        -17,
+        -111
+      ],
+      "b": [
+        -9,
+        -111
+      ],
+      "kind": "Brick and CMU 12 in",
+      "height": 8,
+      "endHeight": 8,
+      "base": 0,
+      "source": "A-2 chlorine inset / site plan"
+    },
+    {
+      "id": "C2",
+      "a": [
+        -9,
+        -111
+      ],
+      "b": [
+        -9,
+        -104
+      ],
+      "kind": "Brick and CMU 12 in",
+      "height": 8,
+      "endHeight": 8,
+      "base": 0,
+      "source": "A-2 chlorine inset / site plan"
+    },
+    {
+      "id": "C3",
+      "a": [
+        -9,
+        -104
+      ],
+      "b": [
+        -17,
+        -104
+      ],
+      "kind": "Brick and CMU 12 in",
+      "height": 8,
+      "endHeight": 8,
+      "base": 0,
+      "source": "A-2 chlorine inset / site plan"
+    },
+    {
+      "id": "C4",
+      "a": [
+        -17,
+        -104
+      ],
+      "b": [
+        -17,
+        -111
+      ],
+      "kind": "Brick and CMU 12 in",
+      "height": 8,
+      "endHeight": 8,
+      "base": 0,
+      "source": "A-2 chlorine inset / site plan"
+    }
+  ],
+  "openings": [
+    {
+      "mark": "1",
+      "host": "L1",
+      "station": 66,
+      "width": 12,
+      "height": 7.291666666666667,
+      "sill": 0,
+      "category": "door",
+      "kind": "Entry storefront",
+      "source": "A-2 / A-4"
+    },
+    {
+      "mark": "2",
+      "host": "I04",
+      "station": 36,
+      "width": 3,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-2 / A-4"
+    },
+    {
+      "mark": "3",
+      "host": "I09",
+      "station": 42,
+      "width": 3,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-2 / A-4"
+    },
+    {
+      "mark": "4",
+      "host": "I11",
+      "station": 14,
+      "width": 3,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-2 / A-4"
+    },
+    {
+      "mark": "5",
+      "host": "I04",
+      "station": 10,
+      "width": 3,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-2 / A-4"
+    },
+    {
+      "mark": "6",
+      "host": "I03",
+      "station": 5,
+      "width": 3,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-2 / A-4"
+    },
+    {
+      "mark": "8",
+      "host": "P1",
+      "station": 15,
+      "width": 3,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-2 / A-4"
+    },
+    {
+      "mark": "9",
+      "host": "P1",
+      "station": 21,
+      "width": 3,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-2 / A-4"
+    },
+    {
+      "mark": "10",
+      "host": "I14",
+      "station": 9,
+      "width": 3,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-2 / A-4"
+    },
+    {
+      "mark": "11",
+      "host": "I14",
+      "station": 20,
+      "width": 3,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-2 / A-4"
+    },
+    {
+      "mark": "12",
+      "host": "P1",
+      "station": 84,
+      "width": 3.6666666666666665,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-2 / A-4"
+    },
+    {
+      "mark": "13",
+      "host": "P2",
+      "station": 7,
+      "width": 10,
+      "height": 8,
+      "sill": 3,
+      "category": "door",
+      "kind": "Roll-up",
+      "source": "A-2 / A-4 / east elevation"
+    },
+    {
+      "mark": "14",
+      "host": "P3",
+      "station": 3,
+      "width": 3.6666666666666665,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Glazed",
+      "source": "A-3 / A-4"
+    },
+    {
+      "mark": "15",
+      "host": "P4",
+      "station": 5,
+      "width": 8,
+      "height": 7.291666666666667,
+      "sill": 0,
+      "category": "door",
+      "kind": "Terrace storefront",
+      "source": "A-3 / A-4"
+    },
+    {
+      "mark": "16",
+      "host": "P4",
+      "station": 34,
+      "width": 8,
+      "height": 7.291666666666667,
+      "sill": 0,
+      "category": "door",
+      "kind": "Terrace storefront",
+      "source": "A-3 / A-4"
+    },
+    {
+      "mark": "17",
+      "host": "O2",
+      "station": 6.5,
+      "width": 3,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-3 / A-4"
+    },
+    {
+      "mark": "18",
+      "host": "P6",
+      "station": 67,
+      "width": 3.6666666666666665,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-3 / A-4 / west elevation"
+    },
+    {
+      "mark": "W1-1",
+      "host": "P1",
+      "station": 16,
+      "width": 4,
+      "height": 2,
+      "sill": 14,
+      "category": "window",
+      "kind": "Fixed",
+      "source": "A-3 / A-8 / south elevation"
+    },
+    {
+      "mark": "W1-2",
+      "host": "P1",
+      "station": 26,
+      "width": 4,
+      "height": 2,
+      "sill": 14,
+      "category": "window",
+      "kind": "Fixed",
+      "source": "A-3 / A-8 / south elevation"
+    },
+    {
+      "mark": "W1-3",
+      "host": "P1",
+      "station": 38,
+      "width": 4,
+      "height": 2,
+      "sill": 14,
+      "category": "window",
+      "kind": "Fixed",
+      "source": "A-3 / A-8 / south elevation"
+    },
+    {
+      "mark": "W1-4",
+      "host": "P1",
+      "station": 50,
+      "width": 4,
+      "height": 2,
+      "sill": 14,
+      "category": "window",
+      "kind": "Fixed",
+      "source": "A-3 / A-8 / south elevation"
+    },
+    {
+      "mark": "W1-5",
+      "host": "P1",
+      "station": 62,
+      "width": 4,
+      "height": 2,
+      "sill": 14,
+      "category": "window",
+      "kind": "Fixed",
+      "source": "A-3 / A-8 / south elevation"
+    },
+    {
+      "mark": "W1-6",
+      "host": "P1",
+      "station": 74,
+      "width": 4,
+      "height": 2,
+      "sill": 14,
+      "category": "window",
+      "kind": "Fixed",
+      "source": "A-3 / A-8 / south elevation"
+    },
+    {
+      "mark": "W2-1",
+      "host": "P4",
+      "station": 13,
+      "width": 4,
+      "height": 7.291666666666667,
+      "sill": 0,
+      "category": "window",
+      "kind": "Fixed storefront",
+      "source": "A-3 / A-4"
+    },
+    {
+      "mark": "W2-2",
+      "host": "P4",
+      "station": 25,
+      "width": 4,
+      "height": 7.291666666666667,
+      "sill": 0,
+      "category": "window",
+      "kind": "Fixed storefront",
+      "source": "A-3 / A-4"
+    },
+    {
+      "mark": "19",
+      "host": "C1",
+      "station": 4,
+      "width": 3,
+      "height": 7,
+      "sill": 0,
+      "category": "door",
+      "kind": "Single",
+      "source": "A-2 chlorine inset / A-4"
+    }
+  ],
+  "pool": [
+    [
+      9,
+      25.5
+    ],
+    [
+      84.08333333333333,
+      25.5
+    ],
+    [
+      84.08333333333333,
+      85.5
+    ],
+    [
+      51,
+      85.5
+    ],
+    [
+      51,
+      119.5
+    ],
+    [
+      9,
+      119.5
+    ]
+  ],
+  "floors": [
+    {
+      "id": "Pool deck",
+      "loop": [
+        [
+          0,
+          0
+        ],
+        [
+          94.58333333333333,
+          0
+        ],
+        [
+          94.58333333333333,
+          98.66666666666666
+        ],
+        [
+          71.72916666666666,
+          98.66666666666666
+        ],
+        [
+          71.72916666666666,
+          138.5
+        ],
+        [
+          0,
+          138.5
+        ]
+      ],
+      "hole": [
+        [
+          9,
+          25.5
+        ],
+        [
+          84.08333333333333,
+          25.5
+        ],
+        [
+          84.08333333333333,
+          85.5
+        ],
+        [
+          51,
+          85.5
+        ],
+        [
+          51,
+          119.5
+        ],
+        [
+          9,
+          119.5
+        ]
+      ],
+      "z": 0,
+      "thickness": 0.5
+    },
+    {
+      "id": "Locker slab",
+      "loop": [
+        [
+          12.8145,
+          -45.3333
+        ],
+        [
+          90.1593,
+          -45.3333
+        ],
+        [
+          90.1593,
+          0
+        ],
+        [
+          12.8145,
+          0
+        ]
+      ],
+      "z": 0,
+      "thickness": 0.5
+    },
+    {
+      "id": "Terrace",
+      "loop": [
+        [
+          71.72916666666666,
+          98.66666666666666
+        ],
+        [
+          94.58333333333333,
+          98.66666666666666
+        ],
+        [
+          94.58333333333333,
+          138.5
+        ],
+        [
+          71.72916666666666,
+          138.5
+        ]
+      ],
+      "z": 0,
+      "thickness": 0.5
+    },
+    {
+      "id": "Seating platform",
+      "loop": [
+        [
+          7,
+          1
+        ],
+        [
+          87.58333333333333,
+          1
+        ],
+        [
+          87.58333333333333,
+          15.083333333333334
+        ],
+        [
+          7,
+          15.083333333333334
+        ]
+      ],
+      "z": 3.5,
+      "thickness": 0.5
+    },
+    {
+      "id": "Chlorine slab",
+      "loop": [
+        [
+          -17,
+          -111
+        ],
+        [
+          -9,
+          -111
+        ],
+        [
+          -9,
+          -104
+        ],
+        [
+          -17,
+          -104
+        ]
+      ],
+      "z": 0,
+      "thickness": 0.5
+    }
+  ],
+  "poolBottom": [
+    {
+      "loop": [
+        [
+          9,
+          25.5
+        ],
+        [
+          42.083333333333336,
+          25.5
+        ],
+        [
+          42.083333333333336,
+          85.5
+        ],
+        [
+          9,
+          85.5
+        ]
+      ],
+      "z": [
+        -5.0,
+        -6.0,
+        -6.0,
+        -5.0
+      ]
+    },
+    {
+      "loop": [
+        [
+          42.083333333333336,
+          25.5
+        ],
+        [
+          84.08333333333333,
+          25.5
+        ],
+        [
+          84.08333333333333,
+          85.5
+        ],
+        [
+          42.083333333333336,
+          85.5
+        ]
+      ],
+      "z": [
+        -6.0,
+        -5.0,
+        -5.0,
+        -6.0
+      ]
+    },
+    {
+      "loop": [
+        [
+          9,
+          85.5
+        ],
+        [
+          42.083333333333336,
+          85.5
+        ],
+        [
+          42.083333333333336,
+          104.5
+        ]
+      ],
+      "z": [
+        -5.0,
+        -6.0,
+        -10.714285714285715
+      ]
+    },
+    {
+      "loop": [
+        [
+          9,
+          85.5
+        ],
+        [
+          42.083333333333336,
+          104.5
+        ],
+        [
+          9,
+          104.5
+        ]
+      ],
+      "z": [
+        -5.0,
+        -10.714285714285715,
+        -10.5
+      ]
+    },
+    {
+      "loop": [
+        [
+          42.083333333333336,
+          85.5
+        ],
+        [
+          51,
+          85.5
+        ],
+        [
+          51,
+          104.5
+        ]
+      ],
+      "z": [
+        -6.0,
+        -5.787698412698413,
+        -10.668792517006803
+      ]
+    },
+    {
+      "loop": [
+        [
+          42.083333333333336,
+          85.5
+        ],
+        [
+          51,
+          104.5
+        ],
+        [
+          42.083333333333336,
+          104.5
+        ]
+      ],
+      "z": [
+        -6.0,
+        -10.668792517006803,
+        -10.714285714285715
+      ]
+    },
+    {
+      "loop": [
+        [
+          9,
+          104.5
+        ],
+        [
+          42.083333333333336,
+          104.5
+        ],
+        [
+          42.083333333333336,
+          113.5
+        ]
+      ],
+      "z": [
+        -10.5,
+        -10.714285714285715,
+        -11.571428571428571
+      ]
+    },
+    {
+      "loop": [
+        [
+          9,
+          104.5
+        ],
+        [
+          42.083333333333336,
+          113.5
+        ],
+        [
+          9,
+          113.5
+        ]
+      ],
+      "z": [
+        -10.5,
+        -11.571428571428571,
+        -11.5
+      ]
+    },
+    {
+      "loop": [
+        [
+          42.083333333333336,
+          104.5
+        ],
+        [
+          51,
+          104.5
+        ],
+        [
+          51,
+          113.5
+        ]
+      ],
+      "z": [
+        -10.714285714285715,
+        -10.668792517006803,
+        -11.5562641723356
+      ]
+    },
+    {
+      "loop": [
+        [
+          42.083333333333336,
+          104.5
+        ],
+        [
+          51,
+          113.5
+        ],
+        [
+          42.083333333333336,
+          113.5
+        ]
+      ],
+      "z": [
+        -10.714285714285715,
+        -11.5562641723356,
+        -11.571428571428571
+      ]
+    },
+    {
+      "loop": [
+        [
+          9,
+          113.5
+        ],
+        [
+          42.083333333333336,
+          113.5
+        ],
+        [
+          42.083333333333336,
+          119.5
+        ]
+      ],
+      "z": [
+        -11.5,
+        -11.571428571428571,
+        -12.0
+      ]
+    },
+    {
+      "loop": [
+        [
+          9,
+          113.5
+        ],
+        [
+          42.083333333333336,
+          119.5
+        ],
+        [
+          9,
+          119.5
+        ]
+      ],
+      "z": [
+        -11.5,
+        -12.0,
+        -12.0
+      ]
+    },
+    {
+      "loop": [
+        [
+          42.083333333333336,
+          113.5
+        ],
+        [
+          51,
+          113.5
+        ],
+        [
+          51,
+          119.5
+        ]
+      ],
+      "z": [
+        -11.571428571428571,
+        -11.5562641723356,
+        -12.0
+      ]
+    },
+    {
+      "loop": [
+        [
+          42.083333333333336,
+          113.5
+        ],
+        [
+          51,
+          119.5
+        ],
+        [
+          42.083333333333336,
+          119.5
+        ]
+      ],
+      "z": [
+        -11.571428571428571,
+        -12.0,
+        -12.0
+      ]
+    }
+  ],
+  "roofs": [
+    {
+      "id": "Pool roof",
+      "loop": [
+        [
+          -1.5,
+          -1.5
+        ],
+        [
+          96.08333333333333,
+          -1.5
+        ],
+        [
+          96.08333333333333,
+          100.16666666666666
+        ],
+        [
+          73.22916666666666,
+          100.16666666666666
+        ],
+        [
+          73.22916666666666,
+          140.0
+        ],
+        [
+          -1.5,
+          140.0
+        ]
+      ],
+      "z": 18.985898014440433,
+      "slope": 0.07190132370637785,
+      "edge": 0,
+      "thickness": 1.25
+    },
+    {
+      "id": "Locker roof",
+      "loop": [
+        [
+          12.0645,
+          -46.0833
+        ],
+        [
+          90.9093,
+          -46.0833
+        ],
+        [
+          90.9093,
+          0.75
+        ],
+        [
+          12.0645,
+          0.75
+        ]
+      ],
+      "z": 9.9921875,
+      "slope": 0.010416666666666666,
+      "edge": 0,
+      "thickness": 0.75
+    },
+    {
+      "id": "Chlorine roof",
+      "loop": [
+        [
+          -17.5,
+          -111.5
+        ],
+        [
+          -8.5,
+          -111.5
+        ],
+        [
+          -8.5,
+          -103.5
+        ],
+        [
+          -17.5,
+          -103.5
+        ]
+      ],
+      "z": 8,
+      "slope": 0,
+      "edge": 0,
+      "thickness": 0.5
+    }
+  ],
+  "ceilings": [
+    {
+      "id": "Locker ceiling",
+      "loop": [
+        [
+          12.8145,
+          -45.3333
+        ],
+        [
+          90.1593,
+          -45.3333
+        ],
+        [
+          90.1593,
+          0
+        ],
+        [
+          12.8145,
+          0
+        ]
+      ],
+      "z": 9,
+      "thickness": 0.25
+    },
+    {
+      "id": "Office ceiling",
+      "loop": [
+        [
+          0.3333333333333333,
+          128.16666666666666
+        ],
+        [
+          8.333333333333334,
+          128.16666666666666
+        ],
+        [
+          8.333333333333334,
+          138.16666666666666
+        ],
+        [
+          0.3333333333333333,
+          138.16666666666666
+        ]
+      ],
+      "z": 8,
+      "thickness": 0.125
+    }
+  ]
+}

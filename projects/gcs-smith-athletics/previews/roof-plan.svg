@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="16.448in" height="34.938in" viewBox="-26.50000 -157.00000 131.58333 279.50000">
+<title>Smith existing roof plan</title>
+<rect x="-26.5" y="-157.0" width="131.58333333333331" height="279.5" fill="#ffffff"/>
+<text x="-23.5" y="-151.0" fill="#172a39" font-family="Arial" font-size="3.4" font-weight="bold">Smith existing roof plan</text>
+<text x="-23.5" y="-147.0" fill="#172a39" font-family="Arial" font-size="1.75">1/8 in = 1 ft at 100% print size • Roof edges include provisional overhangs</text>
+<polygon points="-1.5000,1.5000 96.0833,1.5000 96.0833,-100.1667 73.2292,-100.1667 73.2292,-140.0000 -1.5000,-140.0000" fill="#dce9ee" stroke="#172a39" stroke-width="0.16" />
+<polygon points="12.0645,46.0833 90.9093,46.0833 90.9093,-0.7500 12.0645,-0.7500" fill="#dce9ee" stroke="#172a39" stroke-width="0.16" />
+<polygon points="-17.5000,111.5000 -8.5000,111.5000 -8.5000,103.5000 -17.5000,103.5000" fill="#dce9ee" stroke="#172a39" stroke-width="0.16" />
+<text x="44.000" y="-59.000" fill="#172a39" font-family="Arial" font-size="1.35" text-anchor="middle">POOL ROOF</text>
+<text x="48.000" y="23.000" fill="#172a39" font-family="Arial" font-size="1.35" text-anchor="middle">LOCKER ROOF</text>
+<text x="-13.000" y="107.000" fill="#172a39" font-family="Arial" font-size="1.35" text-anchor="middle">CHLORINE ROOF</text>
+<path d="M-22.5,117.5v1h10h10v-1m-10,1v-1" fill="none" stroke="#172a39" stroke-width=".22"/>
+<text x="-22.5" y="116.8" font-family="Arial" font-size="1.6">0</text><text x="-13.5" y="116.8" font-family="Arial" font-size="1.6">10</text><text x="-4.5" y="116.8" font-family="Arial" font-size="1.6">20 ft</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="33.688in" height="7.301in" viewBox="-120.50000 -47.40994 269.50000 58.40994">
+<title>Smith east exterior elevation</title>
+<rect x="-120.5" y="-47.4099353188929" width="269.5" height="58.4099353188929" fill="#ffffff"/>
+<text x="-117.5" y="-41.4099353188929" fill="#172a39" font-family="Arial" font-size="3.4" font-weight="bold">Smith east exterior elevation</text>
+<text x="-117.5" y="-37.4099353188929" fill="#172a39" font-family="Arial" font-size="1.75">1/8 in = 1 ft at 100% print size • Z = 0 at drawing F.F. 829 ft 7 in</text>
+<polygon points="-111.0000,0.0000 -104.0000,0.0000 -104.0000,-8.0000 -111.0000,-8.0000" fill="#e3e9ed" stroke="#172a39" stroke-width="0.16" />
+<polygon points="98.3333,0.0000 138.1667,0.0000 138.1667,-29.0281 98.3333,-26.1640" fill="#e3e9ed" stroke="#172a39" stroke-width="0.16" />
+<polygon points="99.3333,0.0000 107.3333,0.0000 107.3333,-7.2917 99.3333,-7.2917" fill="#aacbdb" stroke="#172a39" stroke-width="0.16" />
+<polygon points="128.3333,0.0000 136.3333,0.0000 136.3333,-7.2917 128.3333,-7.2917" fill="#aacbdb" stroke="#172a39" stroke-width="0.16" />
+<polygon points="109.3333,0.0000 113.3333,0.0000 113.3333,-7.2917 109.3333,-7.2917" fill="#aacbdb" stroke="#172a39" stroke-width="0.16" />
+<polygon points="121.3333,0.0000 125.3333,0.0000 125.3333,-7.2917 121.3333,-7.2917" fill="#aacbdb" stroke="#172a39" stroke-width="0.16" />
+<polygon points="-45.3333,0.0000 0.3333,0.0000 0.3333,-10.4757 -45.3333,-10.0000" fill="#e3e9ed" stroke="#172a39" stroke-width="0.16" />
+<polygon points="0.3333,0.0000 98.3333,0.0000 98.3333,-26.1640 0.3333,-19.1177" fill="#e3e9ed" stroke="#172a39" stroke-width="0.16" />
+<polygon points="2.3333,-3.0000 12.3333,-3.0000 12.3333,-11.0000 2.3333,-11.0000" fill="#bed0da" stroke="#172a39" stroke-width="0.16" />
+<polyline points="-1.5000,-20.2359 100.1667,-27.5459" fill="none" stroke="#227799" stroke-width="0.3" />
+<polyline points="100.1667,-27.5459 140.0000,-30.4099" fill="none" stroke="#227799" stroke-width="0.3" />
+<polyline points="140.0000,-30.4099 -1.5000,-20.2359" fill="none" stroke="#227799" stroke-width="0.3" />
+<polyline points="-46.0833,-10.7422 0.7500,-11.2300" fill="none" stroke="#227799" stroke-width="0.3" />
+<polyline points="0.7500,-11.2300 -46.0833,-10.7422" fill="none" stroke="#227799" stroke-width="0.3" />
+<polyline points="-111.5000,-8.5000 -103.5000,-8.5000" fill="none" stroke="#227799" stroke-width="0.3" />
+<polyline points="-103.5000,-8.5000 -111.5000,-8.5000" fill="none" stroke="#227799" stroke-width="0.3" />
+<path d="M-116.5,6v1h10h10v-1m-10,1v-1" fill="none" stroke="#172a39" stroke-width=".22"/>
+<text x="-116.5" y="5.3" font-family="Arial" font-size="1.6">0</text><text x="-107.5" y="5.3" font-family="Arial" font-size="1.6">10</text><text x="-98.5" y="5.3" font-family="Arial" font-size="1.6">20 ft</text>
+</svg>
