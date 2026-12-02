@@ -36,10 +36,21 @@ public sealed class BuildCommand : IExternalCommand
             using var stream = assembly.GetManifestResourceStream(resource)!;
             var data = JsonSerializer.Deserialize<Geometry>(stream,
                 new JsonSerializerOptions { PropertyNameCaseInsensitive = true })!;
-            new Builder(doc, data).Run();
+            var builder = new Builder(doc, data);
+            builder.Run();
             doc.SaveAs(save.FileName, new SaveAsOptions { OverwriteExistingFile = true });
             TaskDialog.Show("Smith Existing Conditions", "Saved " + save.FileName +
                 "\nReview the verification views and the unresolved dimensions in README.md.");
+            if (builder.OpeningNotes.Count > 0)
+            {
+                var review = new TaskDialog("Smith opening review")
+                {
+                    MainInstruction = $"{builder.OpeningNotes.Count} scheduled openings need a door or window family",
+                    MainContent = "The RVT includes native wall cuts for these openings. Use the marks below to locate them.",
+                    ExpandedContent = string.Join(Environment.NewLine, builder.OpeningNotes)
+                };
+                review.Show();
+            }
             return Result.Succeeded;
         }
         catch (Exception exception)
@@ -69,6 +80,7 @@ internal sealed class Builder(Document doc, Geometry data)
     private Phase existing = null!;
     private Phase future = null!;
     private Level deck = null!;
+    public List<string> OpeningNotes { get; } = new();
 
     public void Run()
     {
@@ -258,7 +270,7 @@ internal sealed class Builder(Document doc, Geometry data)
     private static string[] StockFamilyNames(OpeningData input) => (input.Category, input.Kind) switch
     {
         ("window", _) => ["Window-Fixed", "Fixed", "M_Fixed", "M_Window-Fixed"],
-        (_, "Entry storefront") => ["Door-Double-Glass", "Double-Glass", "Door-Double-Flush", "Double-Flush"],
+        (_, "Entry storefront") => ["Door-Double-Glass", "Double-Glass", "Door-Double-Flush", "Double-Flush", "Double-Flush_Dbl Acting", "Door-Double-Swing", "M_Double-Flush"],
         (_, "Terrace storefront" or "Glazed") => ["Door-Single-Glass", "Single-Glass", "Door-Single-Flush", "Single-Flush"],
         (_, "Roll-up") => ["Door-Overhead-Rolling", "Door-Overhead-Sectional", "Overhead-Sectional", "Door-Double-Flush", "Double-Flush"],
         _ => ["Door-Single-Flush", "Single-Flush", "M_Single-Flush"]
@@ -288,7 +300,10 @@ internal sealed class Builder(Document doc, Geometry data)
         var key = (source.FamilyName, input.Width, input.Height);
         if (symbols.TryGetValue(key, out var reused)) return reused;
 
-        var symbol = (FamilySymbol)source.Duplicate($"Smith {input.Kind} {input.Width*12:0.###} x {input.Height*12:0.###} in");
+        var typeName = $"Smith {input.Kind} {input.Width*12:0.###} x {input.Height*12:0.###} in";
+        var symbol = source.Family.GetFamilySymbolIds().Select(id => doc.GetElement(id))
+            .OfType<FamilySymbol>().FirstOrDefault(candidate => candidate.Name == typeName)
+            ?? (FamilySymbol)source.Duplicate(typeName);
         SetSize(symbol, input.Width, BuiltInParameter.FAMILY_WIDTH_PARAM, "Width");
         SetSize(symbol, input.Height, BuiltInParameter.FAMILY_HEIGHT_PARAM, "Height");
         symbol.Activate();
@@ -332,14 +347,36 @@ internal sealed class Builder(Document doc, Geometry data)
         var origin = Point(axis.A);
         var direction = (Point(axis.B) - origin).Normalize();
         var location = origin + direction * input.Station + XYZ.BasisZ * input.Sill;
-        var instance = doc.Create.NewFamilyInstance(location, OpeningType(input), host, deck, StructuralType.NonStructural);
-        if (instance.Host?.Id != host.Id)
-            throw new InvalidOperationException($"Opening {input.Mark} was not hosted on {input.Host}.");
-        var sill = instance.get_Parameter(BuiltInParameter.INSTANCE_SILL_HEIGHT_PARAM)
-                   ?? instance.get_Parameter(BuiltInParameter.INSTANCE_ELEVATION_PARAM);
-        if (sill is not null && !sill.IsReadOnly) sill.Set(input.Sill);
-        instance.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)?.Set(input.Mark);
-        SetExisting(instance, input.Host + " | " + input.Source + " | " + input.Kind);
+        using var attempt = new SubTransaction(doc);
+        attempt.Start();
+        try
+        {
+            var instance = doc.Create.NewFamilyInstance(location, OpeningType(input), host, deck, StructuralType.NonStructural);
+            if (instance.Host?.Id != host.Id)
+                throw new InvalidOperationException($"Opening {input.Mark} was not hosted on {input.Host}.");
+            var sill = instance.get_Parameter(BuiltInParameter.INSTANCE_SILL_HEIGHT_PARAM)
+                       ?? instance.get_Parameter(BuiltInParameter.INSTANCE_ELEVATION_PARAM);
+            if (sill is not null && !sill.IsReadOnly) sill.Set(input.Sill);
+            instance.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)?.Set(input.Mark);
+            SetExisting(instance, input.Host + " | " + input.Source + " | " + input.Kind);
+            if (attempt.Commit() != TransactionStatus.Committed)
+                throw new InvalidOperationException("Revit could not place the selected family.");
+        }
+        catch (Exception exception) when (exception is InvalidOperationException
+            or Autodesk.Revit.Exceptions.ArgumentException
+            or Autodesk.Revit.Exceptions.InvalidOperationException)
+        {
+            if (attempt.GetStatus() == TransactionStatus.Started) attempt.RollBack();
+            symbols.Clear();
+            var left = location - direction * (input.Width / 2);
+            var right = location + direction * (input.Width / 2) + XYZ.BasisZ * input.Height;
+            var opening = doc.Create.NewOpening(host, left, right);
+            if (opening.ArePhasesModifiable()) opening.CreatedPhaseId = existing.Id;
+            var review = $"{input.Mark} on {input.Host} ({input.Width:0.###} × {input.Height:0.###} ft)";
+            opening.get_Parameter(BuiltInParameter.ALL_MODEL_MARK)?.Set(input.Mark);
+            opening.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.Set("Smith scheduled opening " + review);
+            OpeningNotes.Add(review + " — " + exception.Message);
+        }
     }
 
     private ViewFamilyType ViewType(ViewFamily family) =>
