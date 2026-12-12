@@ -3,8 +3,8 @@ section.page.dux-page{padding:0!important;margin:0!important;max-width:none!impo
 .dux{--dux-sea0:#1f5185;--dux-sea1:#0f2b4b;--dux-sea2:#091a30;--dux-land:rgba(110,175,235,.32);--dux-coast:rgba(165,210,255,.8);--dux-grat:rgba(124,192,238,.10);--dux-halo:rgba(75,156,211,.5);--dux-halo-end:rgba(75,156,211,0);--dux-star:205,225,255;--dux-shade:rgba(4,10,20,.55);
   --dux-pin-p:#7cc0ee;--dux-pin-f:#FF8D72;--dux-pin-m:#2EC4B6;--dux-ring:#ffffff;--dux-arc:rgba(255,178,143,.9);--dux-pin-text:#0b1a2e;--dux-pin-edge:rgba(8,19,34,.85);
   display:grid;grid-template-columns:minmax(380px,46%) 1fr;min-height:calc(100vh - 64px);background:radial-gradient(ellipse at 20% 40%,var(--du-bg2),var(--du-bg) 60%,var(--du-bg3));color:var(--du-ink);font-family:var(--font-body,'IBM Plex Sans',Inter,system-ui,sans-serif)}
-html[data-du-theme="light"] .dux{--dux-sea0:#FFFFFF;--dux-sea1:#FFF1E8;--dux-sea2:#FFE2D1;--dux-land:rgba(15,157,148,.16);--dux-coast:rgba(17,17,17,.75);--dux-grat:rgba(17,17,17,.07);--dux-halo:rgba(255,178,143,.55);--dux-halo-end:rgba(255,178,143,0);--dux-star:17,17,17;--dux-shade:rgba(17,17,17,.08);
-  --dux-pin-p:#0F9D94;--dux-pin-f:#FF8D72;--dux-pin-m:#111111;--dux-ring:#111111;--dux-arc:rgba(15,157,148,.9);--dux-pin-text:#ffffff;--dux-pin-edge:rgba(255,255,255,.95)}
+html[data-du-theme="light"] .dux{--dux-sea0:#FFFFFF;--dux-sea1:#FFEFE4;--dux-sea2:#FFDCC8;--dux-land:rgba(226,115,74,.22);--dux-coast:rgba(17,17,17,.75);--dux-grat:rgba(17,17,17,.07);--dux-halo:rgba(255,178,143,.55);--dux-halo-end:rgba(255,178,143,0);--dux-star:17,17,17;--dux-shade:rgba(17,17,17,.08);
+  --dux-pin-p:#E2734A;--dux-pin-f:#111111;--dux-pin-m:#0F9D94;--dux-ring:#111111;--dux-arc:rgba(201,90,49,.9);--dux-pin-text:#ffffff;--dux-pin-edge:rgba(255,255,255,.95)}
 .dux-left{position:relative;display:flex;flex-direction:column;min-height:max(680px,calc(100vh - 110px));overflow:hidden}
 .dux-head{position:relative;z-index:3;align-self:flex-start;padding:34px 36px 0;pointer-events:none}
 .dux-head>*{pointer-events:auto}
@@ -111,3 +111,6 @@ html[data-du-theme="light"] .dux-board{background:var(--du-bg3)}
 @media (prefers-reduced-motion:reduce){.dux-toast,.dux-card,.dux-pop{animation:none;transition:none}}
 .dux .dux-lead{color:var(--du-ink2)!important}
 .dux .dux-cbody b,.dux .dux-bhead h2,.dux .dux-pop-top b{color:var(--du-ink)!important}
+
+html[data-du-theme="light"] .dux-seg button.is-on{color:#111}
+html[data-du-theme="light"] .dux-ph{color:#111}
