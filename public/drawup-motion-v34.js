@@ -48,7 +48,7 @@
       const h = 10 + Math.abs(Math.sin(i * 0.37) * Math.cos(i * 0.11)) * 80 + ((i * 7919) % 13);
       groups[i % 4] += `<rect x="${i * 8}" y="${(60 - h / 2).toFixed(1)}" width="3" height="${h.toFixed(1)}" rx="1.5"/>`;
     }
-    const bars = `<svg viewBox="0 0 768 120" width="768" height="120" preserveAspectRatio="none"><defs><linearGradient id="dum-wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fb2ff"/><stop offset="1" stop-color="#258FF5"/></linearGradient></defs>${groups.map((g, k) => `<g fill="url(#dum-wg)" style="--d:${(k * 0.4).toFixed(1)}s">${g}</g>`).join('')}</svg>`;
+    const bars = `<svg viewBox="0 0 768 120" width="768" height="120" preserveAspectRatio="none"><defs><linearGradient id="dum-wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".7"/><stop offset="1" stop-color="currentColor"/></linearGradient></defs>${groups.map((g, k) => `<g fill="url(#dum-wg)" style="--d:${(k * 0.4).toFixed(1)}s">${g}</g>`).join('')}</svg>`;
     const step = 360 / n;
     const cards = Array.from({ length: n }, (_, i) => {
       const c = CARDS[i % CARDS.length];
@@ -56,6 +56,7 @@
     }).join('');
     return `<div class="dum-hero" aria-label="DrawUp">
       <div class="dum-grid" aria-hidden="true"></div>
+      <button type="button" class="du-theme-btn dum-theme" data-du-theme-toggle><span class="du-theme-dot"></span><span class="du-theme-lbl">Light</span></button>
       <div class="dum-wave" aria-hidden="true">${bars}</div>
       <div class="dum-ring" aria-hidden="true"><div class="dum-tilt"><div class="dum-rot">${cards}</div></div></div>
       <div class="dum-copy">
@@ -69,6 +70,7 @@
           <span class="dum-drop__fine"><span>or click to choose a file</span><span>Free to start</span></span>
         </label>
         <div class="dum-tools"></div>
+        <button type="button" class="dum-explore" data-dux-open="projects">Explore the League: spin the globe of firms, people and projects <span aria-hidden="true">\u2192</span></button>
       </div>
       <div class="dum-now" aria-hidden="true"><span>NOW SHOWING</span><b class="dum-now__t">Plan</b><small class="dum-now__n">01 / 12</small></div>
       <button type="button" class="dum-scroll" data-dum-jump aria-label="Watch it build">Scroll to watch it build <span aria-hidden="true">\u2193</span></button>

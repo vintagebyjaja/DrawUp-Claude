@@ -1,0 +1,18 @@
+/* DrawUp themes v34 (see drawup-theme-v34.js). Tokens used by the v34 hero, Watch it build and Explore. */
+:root,html[data-du-theme="navy"]{
+  --du-bg:#0b1a2e;--du-bg2:#12294a;--du-bg3:#081322;--du-panel:rgba(255,255,255,.05);--du-panel2:rgba(255,255,255,.09);--du-card:#10233d;
+  --du-line:rgba(255,255,255,.13);--du-ink:#ffffff;--du-ink2:#b3c6dd;--du-ink3:#8399b6;
+  --du-accent:#4B9CD3;--du-accent-hi:#7cc0ee;--du-accent2:#2EC4B6;--du-warm:#FF8D72;--du-warm2:#FFB28F;
+  --du-btn:linear-gradient(180deg,#5fb0e6,#2f86c4);--du-btn-ink:#fff;--du-glow:rgba(75,156,211,.4);
+  --du-grid:rgba(124,192,238,.07);--du-shadow:0 20px 60px rgba(0,0,0,.45);
+}
+html[data-du-theme="light"]{
+  --du-bg:#ffffff;--du-bg2:#FFF4EC;--du-bg3:#FFF9F5;--du-panel:#ffffff;--du-panel2:#FFF1E8;--du-card:#ffffff;
+  --du-line:rgba(17,17,17,.14);--du-ink:#111111;--du-ink2:#3d3d3d;--du-ink3:#6b6b6b;
+  --du-accent:#0F9D94;--du-accent-hi:#0F9D94;--du-accent2:#FFB28F;--du-warm:#FF8D72;--du-warm2:#FFB28F;
+  --du-btn:linear-gradient(180deg,#19b3a9,#0d8a82);--du-btn-ink:#fff;--du-glow:rgba(15,157,148,.25);
+  --du-grid:rgba(17,17,17,.05);--du-shadow:0 18px 50px rgba(17,17,17,.12);
+}
+.du-theme-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--du-line);background:var(--du-panel);color:var(--du-ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.du-theme-dot{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#fff 0 50%,#FFB28F 50%);box-shadow:0 0 0 2px #0F9D94 inset}
+html[data-du-theme="light"] .du-theme-dot{background:linear-gradient(135deg,#0b1a2e 0 50%,#4B9CD3 50%);box-shadow:0 0 0 2px #2EC4B6 inset}
