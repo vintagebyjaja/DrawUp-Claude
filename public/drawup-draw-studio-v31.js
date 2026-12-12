@@ -134,7 +134,7 @@
     $$(w, '[data-open]').forEach(b => b.onclick = () => { history.replaceState(null, '', '#portal/draw?id=' + b.dataset.open); c.openPortalTab('draw'); });
     $$(w, '[data-more]').forEach(b => b.onclick = e => { e.stopPropagation(); recentMenu(c, b, list.find(d => d.id === b.dataset.more)); });
     if (opts.mode === 'import') { drop.classList.add('focus'); setTimeout(() => $q(w, '#dws-import').focus(), 50); }
-    if (opts.mode === 'image') setTimeout(() => createFromImage(c, { project: project() }), 50);
+    if (opts.mode === 'image') setTimeout(() => { const f = window.__drawupPendingImport || null; window.__drawupPendingImport = null; createFromImage(c, { project: project(), file: f }); }, 50);
   }
   function recentMenu(c, btn, d) {
     document.getElementById('dws-menu')?.remove(); if (!d) return;

@@ -517,6 +517,7 @@ new MutationObserver(()=>{if(v19Pending)return;v19Pending=true;requestAnimationF
 
 /* Static "For Firms" showcase cards open the real firm profiles. */
 function linkShowcase(){document.querySelectorAll('.gallery-card').forEach(card=>{if(card.dataset.firmSlug||card.dataset.v19)return;const h=card.querySelector('h3')?.textContent.trim();const map={'KEi Architects':'kei-architects','Thornton Tomasetti':'thornton-tomasetti','Turner Construction':'turner-construction'};if(map[h]){card.dataset.v19='1';card.dataset.page='firm-profile';card.dataset.firmSlug=map[h];card.tabIndex=0;card.setAttribute('role','button');card.classList.add('du-firm-card');}});}
+window.DrawUpPeople={open:openPerson}; // v34: the Explore globe opens member profiles
 function boot(){bindPeople();linkShowcase();}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
