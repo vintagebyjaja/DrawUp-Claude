@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RevitAddIns>
+  <AddIn Type="Command">
+    <Text>Build City Hall Existing Conditions</Text>
+    <Assembly>REPLACE_WITH_FULL_PATH_TO_CityHall.dll</Assembly>
+    <AddInId>146BA12A-2794-46BA-9C0C-757A0DE03184</AddInId>
+    <FullClassName>CityHall.Build</FullClassName>
+    <VendorId>DRAW</VendorId>
+  </AddIn>
+</RevitAddIns>
