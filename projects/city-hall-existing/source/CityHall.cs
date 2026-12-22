@@ -44,9 +44,10 @@ public sealed class Build : IExternalCommand
     }
 }
 
-internal sealed record Geometry(WallInfo[] Core, double[][][] Shafts, double[][][] Stairs, PlanInfo[] Plans, WindowBay[] Windows);
+internal sealed record Geometry(WallInfo[] Core, double[][][] Shafts, double[][][] Stairs, PlanInfo[] Plans, WindowBay[] Windows,
+    double[][][] FrontColumns, double[][][] GroundFloorColumns);
 internal sealed record WallInfo(double[] A, double[] B, double Width);
-internal sealed record PlanInfo(int Number, WallInfo[] Walls, WallInfo[] PerimeterPartitions);
+internal sealed record PlanInfo(int Number, WallInfo[] Walls, WallInfo[] PerimeterPartitions, WallInfo[] RecoveredWalls);
 internal sealed record WindowBay(int Side, double Start, double End);
 
 internal sealed class Model(Document doc, Geometry data)
@@ -87,23 +88,29 @@ internal sealed class Model(Document doc, Geometry data)
             range.SetOffset(PlanViewPlane.CutPlane, EntryElevation + .25);
             sitePlan.SetViewRange(range);
         }
+        var typical = data.Plans.Single(p => p.Number == 12);
+        double z = EntryElevation;
         for (int n = 1; n <= 17; n++)
         {
             var id = $"LEVEL {n:00}";
-            var z = EntryElevation + (n == 1 ? 0 : 15 + 9*(n-2));
             var level = GetOrCreateLevel(id, z);
-            var height = n == 1 ? 15 : 9;
-            var source = data.Plans.FirstOrDefault(p => p.Number == n);
+            var height = n == 1 ? 15 : n <= 4 ? 12 : 9;
+            var source = n is >= 2 and <= 12 ? typical : data.Plans.FirstOrDefault(p => p.Number == n);
             AddSlab(level, n);
             foreach (var wall in data.Core) AddWall(level, wall, height, "Base DXF core. Repeated vertically for field verification.");
             if (source is not null)
             {
                 foreach (var wall in source.Walls) AddWall(level, wall, height,
-                    $"Level {n:00} source DWG. Wall axis inferred from CAD faces.");
+                    $"Level {source.Number:00} source DWG. Wall axis inferred from CAD faces." + CopyNote(n));
                 foreach (var wall in source.PerimeterPartitions) AddWall(level, wall, height,
-                    $"Level {n:00} existing plan PDF. Registered partition trace with nominal 5 in thickness.");
+                    $"Level {source.Number:00} existing plan PDF. Registered trace with nominal 5 in thickness." + CopyNote(n));
+                foreach (var wall in source.RecoveredWalls) AddWall(level,wall,height,
+                    $"Level {n:00} DWG recheck. Single CAD wall edge modeled with nominal 5 in thickness.");
             }
-            if (n <= 3)
+            if (n == 1)
+                foreach (var rect in data.GroundFloorColumns)
+                    AddColumnPier(level,rect,height,"Base DXF typical core column location. Verify at Level 01.");
+            if (n <= 4)
                 AddPodium(level, n, height);
             else
                 AddFacade(level, height);
@@ -111,8 +118,9 @@ internal sealed class Model(Document doc, Geometry data)
             AddPlan(rcp, level, id, "REFLECTED CEILING PLAN", $"A2-{n:00}", existing);
             AddPlan(floor, level, id, "FINISH PLAN", $"A4-{n:00}", existing);
             AddPlan(floor, level, id, "DEMOLITION PLAN", $"AD-{n:00}", future);
+            z += height;
         }
-        var roof = GetOrCreateLevel("ROOF", EntryElevation + 159);
+        var roof = GetOrCreateLevel("ROOF", z);
         var outline = new CurveArray();
         foreach (var edge in Loop(perimeter, roof.ProjectElevation)) outline.Append(edge);
         var mapping = new ModelCurveArray();
@@ -205,6 +213,18 @@ internal sealed class Model(Document doc, Geometry data)
         AsExisting(slab,note);
     }
 
+    private static string CopyNote(int target) => target is >= 2 and <= 11
+        ? " Copied as a provisional Level 12 layout for field verification." : "";
+
+    private void AddColumnPier(Level level, double[][] box, double height, string note,
+        string? finish = null)
+    {
+        var a = box[0];
+        var b = box[1];
+        var y = (a[1]+b[1])/2;
+        AddWall(level,new WallInfo([a[0],y],[b[0],y],b[1]-a[1]),height,note,finish:finish);
+    }
+
     private void AddPodium(Level level, int number, double height)
     {
         for (int side = 0; side < perimeter.Length; side++)
@@ -223,9 +243,10 @@ internal sealed class Model(Document doc, Geometry data)
                     AddWall(level, new WallInfo([41,y-1.25],[41,y+1.25],3),11,
                         PhotoBasis,finish:"Dark stone");
                 AddWall(level,new WallInfo([-29,277],[-29,779],18),1.1,PhotoBasis,10.8,finish:"Pale concrete");
-                foreach (var y in new[] { 288.0, 768.0 })
-                    AddWall(level,new WallInfo([-29,y-10],[-29,y+10],20),10.8,
-                        PhotoBasis,finish:"Dark stone");
+                foreach (var rect in data.FrontColumns.Where(b =>
+                    (b[0][1] is > 0 and < 500) || (b[0][1] is > 600 and < 1056)))
+                    AddColumnPier(level,rect,10.8,PhotoBasis + " Front column footprint from base DXF.","Dark stone");
+                AddWall(level,new WallInfo([-51,114],[-51,942],54),1.1,PhotoBasis,10.8,finish:"Pale concrete");
             }
             else
             {
@@ -233,7 +254,7 @@ internal sealed class Model(Document doc, Geometry data)
             }
         }
         AddBand(level, 6, height-.23, .23, "Dark stone");
-        if (number == 3)
+        if (number == 4)
         {
             AddBand(level, 30, height-.55, .55, "Pale concrete");
             AddBand(level, 48, height-.25, .8, "Pale concrete");
@@ -286,7 +307,10 @@ internal sealed class Model(Document doc, Geometry data)
                     height,PhotoBasis,finish:"Pale concrete");
             }
         }
+        foreach (var rect in data.FrontColumns)
+            AddColumnPier(level,rect,height,PhotoBasis + " Front column footprint from base DXF.","Pale concrete");
         AddBand(level, 12, height-.6, .65, "Pale concrete");
+        AddWall(level,new WallInfo([-39,-58],[-39,1114],78),.65,PhotoBasis,height-.6,finish:"Pale concrete");
     }
 
     private void AddFacadeSpan(Level level, int side, double start, double end,
@@ -430,7 +454,7 @@ internal sealed class Model(Document doc, Geometry data)
         t.BasisY = XYZ.BasisZ;
         t.BasisZ = direction;
         var box = new BoundingBoxXYZ { Transform=t,Min=new XYZ(-halfWidth,-5,0),
-            Max=new XYZ(halfWidth,175,depth) };
+            Max=new XYZ(halfWidth,182,depth) };
         var type = All<ViewFamilyType>().First(v=>v.ViewFamily==ViewFamily.Section);
         var view = ViewSection.CreateSection(doc,type.Id,box);
         Configure(view,name,existing);

@@ -16,36 +16,38 @@ The build uses the Revit 2026 assemblies installed on your workstation.
    Existing Conditions and select the RVT save location.
 
 
-Ground is the local 0 ft datum. Level 01 is +4 ft and Level 02 is +19 ft.
-Levels 03 through 17 increase by 9 ft per floor; the assumed roof is +163 ft.
-The Level 00 site view includes a limited front sidewalk, landing and eight
-6 in rises modeled as stepped slabs with 12 in treads. Verify grades, railings,
-stair dimensions and accessible approaches in the field. These are provisional
-floor-to-floor heights for field verification. Model geometry is Existing.
-Demolition sheets are ready for marking. No proposed construction is modeled.
+Ground is the local 0 ft datum. Level 01 is +4 ft and its story is 15 ft.
+Levels 02–04 have 12 ft story heights. Levels 05–17 form thirteen 9 ft
+tower stories, starting at +55 ft, with the roof at +172 ft.
+The Level 00 site view includes the provisional sidewalk, landing and steps.
+Model elements are Existing. Demolition sheets are available for markup.
 
 The 152 ft by 88 ft base-plan control rectangle and core repeat at each level.
 The CAD base plan locates six elevator cars and two stair enclosures. Their
 extents serve as provisional slab voids. Pit, overrun, hoistway clearance,
 landings, stairs and elevator equipment require field verification.
 
-Levels 12 through 17 include partitions inferred from paired DWG wall
-faces. Levels 12 and 17 additionally have perimeter room partitions traced
-from the existing plan PDFs and registered to the base DXF. The PDF traces
-use a nominal 5 in wall and preserve the depicted door gaps. The DWGs for
-Levels 13 through 16 primarily document the core-adjacent partitions and
-lack enough information to recreate their full room layouts. Level 08 has
-an unscaled egress diagram. Other floors receive the common core and shell.
-The Theater Row PDFs depict a separate building.
+Levels 02–11 use the Level 12 PDF/DWG partition layout as a provisional
+copy, as requested. Level 12 uses its own trace. Levels 13–16 retain their
+individual CAD layouts, with additional readable orthogonal wall runs
+recovered after comparing the original and newer DWGs where available.
+Unpaired wall edges use nominal 5 in width. Verify the inferred wall
+location and missing perimeter rooms in the field. Level 17 uses its own
+DWG and PDF trace. The Level 08 egress diagram can be used for comparison
+with the copied layout during field verification.
 
-The tower façade has editable glazed panels and opaque piers bounded by the
-base-DXF jamb stations. Typical sill and head assumptions are 2 ft 6 in and
-7 ft 6 in above floor. The street photo informs the three-level dark base,
-recessed glass entry, canopy, repeated projecting tower bands, grouped piers
-and roof cornice. The entrance is placed on the west short face as a modeling
-assumption. The model keeps the documented plan control footprint. Verify
-entrance orientation, any podium extensions, heights, profiles and materials
-in the field. Glazing is modeled as generic walls with transparent material.
+S-01 references the existing Level 12 CAD and does not establish a separate
+Level 01 plan. Level 01 uses the common CAD core and base-plan column
+footprints as provisional references. The 607 Theatre Row files are for a
+separate building.
+
+The street photo informs the four-level base, recessed glass entry, canopy,
+projecting tower bands and cornice. The base DXF supplies the footprints of
+the front columns. They are modeled as editable rectangular piers. Verify
+the vertical extents, the entrance orientation on the modeled west short
+face, podium geometry, and exterior materials. Glazing is modeled as
+generic walls with transparent material.
+
 The sheets are title-blockless. RCP and finish sheets are starter views for
 field notes. Verify view range, cropping and visibility after generation.
 Run this revised generator in a fresh project and save the result as a new
