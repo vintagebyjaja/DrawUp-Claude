@@ -365,19 +365,26 @@ internal sealed class Model(Document doc, Geometry data)
     private void AddWall(Level level, WallInfo input, double height, string note,
         double offset = 0, bool glazed = false, string? finish = null)
     {
-        if (!widths.TryGetValue(input.Width, out var type))
+        // Use the same thousandth-inch precision for the cache, name and physical layer.
+        var width = Math.Round(input.Width, 3, MidpointRounding.AwayFromZero);
+        if (!widths.TryGetValue(width, out var type))
         {
             var original = All<WallType>().First(t => t.Kind == WallKind.Basic);
-            type = (WallType)original.Duplicate($"City Hall - {input.Width:0.###} in Generic");
+            var stem = FormattableString.Invariant($"City Hall - {width:0.###} in Generic");
+            var taken = All<WallType>().Select(candidate => candidate.Name)
+                .ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var name = stem;
+            for (int i = 2; taken.Contains(name); i++) name = $"{stem} ({i})";
+            type = (WallType)original.Duplicate(name);
             using var structure = type.GetCompoundStructure();
             var end = structure.EndCap;
             var wrapping = structure.OpeningWrapping;
-            structure.SetLayers(new[] { new CompoundStructureLayer(input.Width/12,
+            structure.SetLayers(new[] { new CompoundStructureLayer(width/12,
                 MaterialFunctionAssignment.Structure, ElementId.InvalidElementId) });
             if (structure.EndCap != end) structure.EndCap = end;
             if (structure.OpeningWrapping != wrapping) structure.OpeningWrapping = wrapping;
             type.SetCompoundStructure(structure);
-            widths.Add(input.Width, type);
+            widths.Add(width, type);
         }
         var axis = Line.CreateBound(Pt(input.A,level.ProjectElevation),Pt(input.B,level.ProjectElevation));
         if (glazed) type = GlazingType(type);
