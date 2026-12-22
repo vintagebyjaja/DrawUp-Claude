@@ -54,7 +54,6 @@ internal sealed class Model(Document doc, Geometry data)
 {
     private readonly Dictionary<double, WallType> widths = new();
     private Phase existing = null!;
-    private Phase future = null!;
     private FloorType floorType = null!;
     private ElementId? projectDatumLevelType;
     private WallType? glazingType;
@@ -72,10 +71,8 @@ internal sealed class Model(Document doc, Geometry data)
     {
         var phases = doc.Phases.Cast<Phase>().ToArray();
         existing = phases.First(p => p.Name == "Existing");
-        future = phases.First(p => p.Name == "New Construction");
         floorType = All<FloorType>().First(t => !t.IsFoundationSlab && t.GetCompoundStructure() is not null);
         var floor = All<ViewFamilyType>().First(t => t.ViewFamily == ViewFamily.FloorPlan);
-        var rcp = All<ViewFamilyType>().First(t => t.ViewFamily == ViewFamily.CeilingPlan);
         var roofType = All<RoofType>().First(t => t.GetCompoundStructure() is not null);
         var ground = GetOrCreateLevel("LEVEL 00 - GROUND", 0);
         AddEntrySite(ground);
@@ -115,9 +112,6 @@ internal sealed class Model(Document doc, Geometry data)
             else
                 AddFacade(level, height);
             AddPlan(floor, level, id, "FLOOR PLAN", $"A1-{n:00}", existing);
-            AddPlan(rcp, level, id, "REFLECTED CEILING PLAN", $"A2-{n:00}", existing);
-            AddPlan(floor, level, id, "FINISH PLAN", $"A4-{n:00}", existing);
-            AddPlan(floor, level, id, "DEMOLITION PLAN", $"AD-{n:00}", future);
             z += height;
         }
         var roof = GetOrCreateLevel("ROOF", z);
@@ -134,17 +128,7 @@ internal sealed class Model(Document doc, Geometry data)
         AddBand(roof, 20, 0.35, 0.45, "Dark stone");
         AddPlan(floor, roof, "ROOF", "PLAN", "A1-RF", existing);
 
-        var threeD = View3D.CreateIsometric(doc, All<ViewFamilyType>().First(t =>
-            t.ViewFamily == ViewFamily.ThreeDimensional).Id);
-        Configure(threeD, "CITY HALL 3D - EXISTING", existing);
-        var sx = XYZ.BasisX;
-        var sy = XYZ.BasisY;
-        Cut("LONGITUDINAL SECTION - EXISTING", "A6-01", new XYZ(76,44,0), sy, 90, 58);
-        Cut("TRANSVERSE SECTION - EXISTING", "A6-02", new XYZ(-34,44,0), sx, 65, 200);
-        Cut("NORTH ELEVATION - EXISTING", "A5-01", new XYZ(64,110,0), -sy, 105, 130);
-        Cut("SOUTH ELEVATION - EXISTING", "A5-02", new XYZ(64,-22,0), sy, 105, 130);
-        Cut("EAST ELEVATION - EXISTING", "A5-03", new XYZ(166,44,0), -sx, 65, 175);
-        Cut("WEST ELEVATION - EXISTING", "A5-04", new XYZ(-36,44,0), sx, 65, 200);
+
     }
 
     private Level GetOrCreateLevel(string requestedName, double elevation)
@@ -420,8 +404,7 @@ internal sealed class Model(Document doc, Geometry data)
         string kind, string number, Phase phase)
     {
         var view = ViewPlan.Create(doc,type.Id,level.Id);
-        var name = $"{prefix} {kind} - {(phase.Id == existing.Id ? "EXISTING" : "DEMOLITION")}";
-        if (kind == "DEMOLITION PLAN") name = $"{prefix} DEMOLITION PLAN";
+        var name = $"{prefix} {kind} - EXISTING";
         Configure(view,name,phase);
         if (type.ViewFamily == ViewFamily.FloorPlan && prefix != "ROOF")
         {
@@ -439,10 +422,9 @@ internal sealed class Model(Document doc, Geometry data)
         view.Name = name;
         view.ViewTemplateId = ElementId.InvalidElementId;
         view.get_Parameter(BuiltInParameter.VIEW_PHASE)?.Set(phase.Id);
-        var filterName = phase.Id == existing.Id ? "Show Complete" : "Show Previous + Demo";
-        var filter = All<PhaseFilter>().FirstOrDefault(p=>p.Name==filterName);
+        var filter = All<PhaseFilter>().FirstOrDefault(p=>p.Name=="Show Complete");
         if (filter is not null) view.get_Parameter(BuiltInParameter.VIEW_PHASE_FILTER)?.Set(filter.Id);
-        if (view is not View3D) view.Scale = 96;
+        view.Scale = 96;
     }
 
     private void Sheet(View view, string number, string name)
@@ -453,18 +435,4 @@ internal sealed class Model(Document doc, Geometry data)
         Viewport.Create(doc,sheet.Id,view.Id,new XYZ(1.25,.8,0));
     }
 
-    private void Cut(string name, string number, XYZ origin, XYZ direction, double halfWidth, double depth)
-    {
-        var t = Transform.Identity;
-        t.Origin = origin;
-        t.BasisX = XYZ.BasisZ.CrossProduct(direction);
-        t.BasisY = XYZ.BasisZ;
-        t.BasisZ = direction;
-        var box = new BoundingBoxXYZ { Transform=t,Min=new XYZ(-halfWidth,-5,0),
-            Max=new XYZ(halfWidth,182,depth) };
-        var type = All<ViewFamilyType>().First(v=>v.ViewFamily==ViewFamily.Section);
-        var view = ViewSection.CreateSection(doc,type.Id,box);
-        Configure(view,name,existing);
-        Sheet(view,number,name);
-    }
 }

@@ -11,8 +11,7 @@ The build uses the Revit 2026 assemblies installed on your workstation.
    Assembly placeholder with the full path to the built DLL. If the path
    contains an ampersand, enter &amp; in its place.
 3. Place the edited manifest in %APPDATA%\Autodesk\Revit\Addins\2026.
-4. Start a new US Imperial architectural project with Existing and New
-   Construction phases. Run Add-Ins > External Tools > Build City Hall
+4. Start a new US Imperial architectural project with an Existing phase. Run Add-Ins > External Tools > Build City Hall
    Existing Conditions and select the RVT save location.
 
 
@@ -20,7 +19,7 @@ Ground is the local 0 ft datum. Level 01 is +4 ft and its story is 15 ft.
 Levels 02–04 have 12 ft story heights. Levels 05–17 form thirteen 9 ft
 tower stories, starting at +55 ft, with the roof at +172 ft.
 The Level 00 site view includes the provisional sidewalk, landing and steps.
-Model elements are Existing. Demolition sheets are available for markup.
+Model elements are Existing.
 
 The 152 ft by 88 ft base-plan control rectangle and core repeat at each level.
 The CAD base plan locates six elevator cars and two stair enclosures. Their
@@ -48,8 +47,8 @@ the vertical extents, the entrance orientation on the modeled west short
 face, podium geometry, and exterior materials. Glazing is modeled as
 generic walls with transparent material.
 
-The sheets are title-blockless. RCP and finish sheets are starter views for
-field notes. Verify view range, cropping and visibility after generation.
+The title-blockless sheets cover Existing floor, roof and site plans.
+Verify view range, cropping and visibility after generation.
 Run this revised generator in a fresh project and save the result as a new
 RVT to retain the earlier model and any edits.
 
