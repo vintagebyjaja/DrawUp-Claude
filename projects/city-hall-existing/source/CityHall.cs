@@ -54,6 +54,7 @@ internal sealed class Model(Document doc, Geometry data)
     private Phase existing = null!;
     private Phase future = null!;
     private FloorType floorType = null!;
+    private ElementId? projectDatumLevelType;
     private static readonly double[][] perimeter = [[0,0],[1824,0],[1824,1056],[0,1056]];
 
     private IEnumerable<T> All<T>() where T : Element =>
@@ -125,12 +126,32 @@ internal sealed class Model(Document doc, Geometry data)
         var name = requestedName;
         for (int suffix = 0; levels.TryGetValue(name, out var level); suffix++)
         {
-            if (Math.Abs(level.ProjectElevation - elevation) < 1e-6) return level;
+            if (Math.Abs(level.ProjectElevation - elevation) < 1e-6) return UseProjectDatum(level);
             name = suffix == 0 ? $"CITY HALL - {requestedName}" : $"CITY HALL - {requestedName} ({suffix + 1})";
         }
         var created = Level.Create(doc, elevation);
         if (!string.Equals(created.Name, name, StringComparison.OrdinalIgnoreCase)) created.Name = name;
-        return created;
+        return UseProjectDatum(created);
+    }
+
+    private Level UseProjectDatum(Level level)
+    {
+        var type = (LevelType)doc.GetElement(level.GetTypeId());
+        var basis = type.get_Parameter(BuiltInParameter.LEVEL_RELATIVE_BASE_TYPE);
+        const int projectBasePoint = 0;
+        if (basis.AsInteger() == projectBasePoint) return level;
+        if (projectDatumLevelType is null)
+        {
+            var name = "City Hall - Project Datum";
+            int index = 1;
+            while (All<LevelType>().Any(candidate => candidate.Name.Equals(name, StringComparison.OrdinalIgnoreCase)))
+                name = $"City Hall - Project Datum ({++index})";
+            var copy = (LevelType)type.Duplicate(name);
+            copy.get_Parameter(BuiltInParameter.LEVEL_RELATIVE_BASE_TYPE).Set(projectBasePoint);
+            projectDatumLevelType = copy.Id;
+        }
+        level.ChangeTypeId(projectDatumLevelType);
+        return level;
     }
 
     private void AsExisting(Element element, string note)
