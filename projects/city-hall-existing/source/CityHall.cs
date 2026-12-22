@@ -73,8 +73,7 @@ internal sealed class Model(Document doc, Geometry data)
         {
             var id = $"LEVEL {n:00}";
             var z = n == 1 ? 0 : 15 + 9*(n-2);
-            var level = Level.Create(doc, z);
-            level.Name = id;
+            var level = GetOrCreateLevel(id, z);
             var height = n == 1 ? 15 : 9;
             var source = data.Plans.FirstOrDefault(p => p.Number == n);
             AddSlab(level, n);
@@ -95,10 +94,9 @@ internal sealed class Model(Document doc, Geometry data)
             AddPlan(floor, level, id, "FINISH PLAN", $"A4-{n:00}", existing);
             AddPlan(floor, level, id, "DEMOLITION PLAN", $"AD-{n:00}", future);
         }
-        var roof = Level.Create(doc, 159);
-        roof.Name = "ROOF";
+        var roof = GetOrCreateLevel("ROOF", 159);
         var outline = new CurveArray();
-        foreach (var edge in Loop(perimeter, roof.Elevation)) outline.Append(edge);
+        foreach (var edge in Loop(perimeter, roof.ProjectElevation)) outline.Append(edge);
         var mapping = new ModelCurveArray();
         var cap = doc.Create.NewFootPrintRoof(outline, roof, roofType, out mapping);
         foreach (ModelCurve edge in mapping) cap.set_DefinesSlope(edge, false);
@@ -119,6 +117,20 @@ internal sealed class Model(Document doc, Geometry data)
         Cut("SOUTH ELEVATION - EXISTING", "A5-02", new XYZ(76,-14,0), sy, 95, 115);
         Cut("EAST ELEVATION - EXISTING", "A5-03", new XYZ(166,44,0), -sx, 65, 175);
         Cut("WEST ELEVATION - EXISTING", "A5-04", new XYZ(-14,44,0), sx, 65, 175);
+    }
+
+    private Level GetOrCreateLevel(string requestedName, double elevation)
+    {
+        var levels = All<Level>().ToDictionary(level => level.Name, StringComparer.OrdinalIgnoreCase);
+        var name = requestedName;
+        for (int suffix = 0; levels.TryGetValue(name, out var level); suffix++)
+        {
+            if (Math.Abs(level.ProjectElevation - elevation) < 1e-6) return level;
+            name = suffix == 0 ? $"CITY HALL - {requestedName}" : $"CITY HALL - {requestedName} ({suffix + 1})";
+        }
+        var created = Level.Create(doc, elevation);
+        if (!string.Equals(created.Name, name, StringComparison.OrdinalIgnoreCase)) created.Name = name;
+        return created;
     }
 
     private void AsExisting(Element element, string note)
@@ -143,7 +155,7 @@ internal sealed class Model(Document doc, Geometry data)
             type.SetCompoundStructure(structure);
             widths.Add(input.Width, type);
         }
-        var axis = Line.CreateBound(Pt(input.A,level.Elevation),Pt(input.B,level.Elevation));
+        var axis = Line.CreateBound(Pt(input.A,level.ProjectElevation),Pt(input.B,level.ProjectElevation));
         var wall = Wall.Create(doc, axis, type.Id, level.Id, height,0,false,false);
         WallUtils.DisallowWallJoinAtEnd(wall,0);
         WallUtils.DisallowWallJoinAtEnd(wall,1);
@@ -160,12 +172,12 @@ internal sealed class Model(Document doc, Geometry data)
 
     private void AddSlab(Level level, int n)
     {
-        var loops = new List<CurveLoop> { Loop(perimeter,level.Elevation) };
+        var loops = new List<CurveLoop> { Loop(perimeter,level.ProjectElevation) };
         foreach (var hole in n == 1 ? data.Shafts : data.Shafts.Concat(data.Stairs))
         {
             var a = hole[0];
             var b = hole[1];
-            loops.Add(Loop([a,[a[0],b[1]],b,[b[0],a[1]]],level.Elevation));
+            loops.Add(Loop([a,[a[0],b[1]],b,[b[0],a[1]]],level.ProjectElevation));
         }
         var slab = Floor.Create(doc, loops, floorType.Id, level.Id);
         AsExisting(slab,"Provisional slab assembly. Elevator/stair voids based on plan symbol extents. Verify openings.");
