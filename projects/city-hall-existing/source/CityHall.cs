@@ -57,6 +57,8 @@ internal sealed class Model(Document doc, Geometry data)
     private FloorType floorType = null!;
     private ElementId? projectDatumLevelType;
     private WallType? glazingType;
+    private readonly Dictionary<(string, ElementId), WallType> finishTypes = new();
+    private const string PhotoBasis = "Photo-based exterior interpretation. Dimensions and finishes for field verification.";
     private static readonly double[][] perimeter = [[0,0],[1824,0],[1824,1056],[0,1056]];
 
     private IEnumerable<T> All<T>() where T : Element =>
@@ -88,7 +90,10 @@ internal sealed class Model(Document doc, Geometry data)
                 foreach (var wall in source.PerimeterPartitions) AddWall(level, wall, height,
                     $"Level {n:00} existing plan PDF. Registered partition trace with nominal 5 in thickness.");
             }
-            AddFacade(level, n, height);
+            if (n <= 3)
+                AddPodium(level, n, height);
+            else
+                AddFacade(level, height);
             AddPlan(floor, level, id, "FLOOR PLAN", $"A1-{n:00}", existing);
             AddPlan(rcp, level, id, "REFLECTED CEILING PLAN", $"A2-{n:00}", existing);
             AddPlan(floor, level, id, "FINISH PLAN", $"A4-{n:00}", existing);
@@ -104,6 +109,8 @@ internal sealed class Model(Document doc, Geometry data)
         for (int e = 0; e < perimeter.Length; e++)
             AddWall(roof, new WallInfo(perimeter[e], perimeter[(e+1)%perimeter.Length], 8), 3,
                 "Provisional 3 ft parapet. Verify height and profile.");
+        AddBand(roof, 30, 0.75, 1.2, "Pale concrete");
+        AddBand(roof, 20, 0.35, 0.45, "Dark stone");
         AddPlan(floor, roof, "ROOF", "PLAN", "A1-RF", existing);
 
         var threeD = View3D.CreateIsometric(doc, All<ViewFamilyType>().First(t =>
@@ -159,18 +166,63 @@ internal sealed class Model(Document doc, Geometry data)
         element.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.Set(note);
     }
 
-    private void AddFacade(Level level, int number, double height)
+    private void AddPodium(Level level, int number, double height)
+    {
+        for (int side = 0; side < perimeter.Length; side++)
+        {
+            var a = perimeter[side];
+            var b = perimeter[(side+1)%perimeter.Length];
+            if (number == 1 && side == 3)
+            {
+                AddWall(level, new WallInfo([0,0],[0,300],12), height, PhotoBasis, finish:"Dark stone");
+                AddWall(level, new WallInfo([0,756],[0,1056],12), height, PhotoBasis, finish:"Dark stone");
+                AddWall(level, new WallInfo([0,300],[0,756],12), height-11, PhotoBasis,11,finish:"Dark stone");
+                AddWall(level, new WallInfo([42,300],[42,756],2), 11, PhotoBasis,glazed:true);
+                AddWall(level, new WallInfo([0,300],[42,300],12), 11, PhotoBasis,finish:"Dark stone");
+                AddWall(level, new WallInfo([0,756],[42,756],12), 11, PhotoBasis,finish:"Dark stone");
+                foreach (var y in new[] { 336.0, 432.0, 528.0, 624.0, 720.0 })
+                    AddWall(level, new WallInfo([41,y-1.25],[41,y+1.25],3),11,
+                        PhotoBasis,finish:"Dark stone");
+                AddWall(level,new WallInfo([-29,277],[-29,779],18),1.1,PhotoBasis,10.8,finish:"Pale concrete");
+                foreach (var y in new[] { 288.0, 768.0 })
+                    AddWall(level,new WallInfo([-29,y-10],[-29,y+10],20),10.8,
+                        PhotoBasis,finish:"Dark stone");
+            }
+            else
+            {
+                AddWall(level,new WallInfo(a,b,12),height,PhotoBasis,finish:"Dark stone");
+            }
+        }
+        AddBand(level, 6, height-.23, .23, "Dark stone");
+        if (number == 3)
+        {
+            AddBand(level, 30, height-.55, .55, "Pale concrete");
+            AddBand(level, 48, height-.25, .8, "Pale concrete");
+        }
+    }
+
+    private void AddBand(Level level, double projection, double offset, double thickness, string finish)
+    {
+        double[][] edge = [[-projection,-projection],[1824+projection,-projection],
+            [1824+projection,1056+projection],[-projection,1056+projection]];
+        // Return the projecting faces at all four corners.
+        for (int i=0; i<edge.Length; i++)
+            AddWall(level,new WallInfo(edge[i],edge[(i+1)%edge.Length],projection*2),
+                thickness,PhotoBasis,offset,finish:finish);
+    }
+
+    private void AddFacade(Level level, double height)
     {
         // Plan jambs control the repeat. Heights are approximate and based on the photo.
-        var sill = number == 1 ? 0.5 : 2.5;
-        var head = number == 1 ? 11.5 : 7.5;
+        const double sill = 2.5;
+        const double head = 7.5;
         for (int side = 0; side < perimeter.Length; side++)
         {
             var a = perimeter[side];
             var b = perimeter[(side+1)%perimeter.Length];
             const string note = "Existing façade. Plan jamb spacing from base DXF. Vertical dimensions provisional.";
-            AddWall(level,new WallInfo(a,b,8),sill,note);
-            AddWall(level,new WallInfo(a,b,8),height-head,note,head);
+            AddWall(level,new WallInfo(a,b,8),sill,note,finish:"Pale concrete");
+            AddWall(level,new WallInfo(a,b,8),height-head,note,head,finish:"Pale concrete");
             var bays = data.Windows.Where(bay => bay.Side == side).OrderBy(bay => bay.Start);
             var previous = 0.0;
             var length = side % 2 == 0 ? 1824 : 1056;
@@ -181,7 +233,21 @@ internal sealed class Model(Document doc, Geometry data)
                 previous = bay.End;
             }
             AddFacadeSpan(level,side,previous,length,sill,head,note,false);
+            // Group the finer CAD window divisions with taller projecting piers.
+            int interval = side % 2 == 0 ? 4 : 6;
+            foreach (var station in bays.Select((bay,index)=>(bay,index))
+                .Where(item=>item.index % interval == 0)
+                .Select(item=>item.bay.Start-3).Where(station=>station>12 && station<length-12))
+            {
+                double[] At(double s) => side switch
+                {
+                    0 => [s,-8], 1 => [1832,s], 2 => [s,1064], _ => [-8,s]
+                };
+                AddWall(level,new WallInfo(At(station-5),At(station+5),12),
+                    height,PhotoBasis,finish:"Pale concrete");
+            }
         }
+        AddBand(level, 12, height-.6, .65, "Pale concrete");
     }
 
     private void AddFacadeSpan(Level level, int side, double start, double end,
@@ -192,7 +258,8 @@ internal sealed class Model(Document doc, Geometry data)
         {
             0 => [station,0], 1 => [1824,station], 2 => [station,1056], _ => [0,station]
         };
-        AddWall(level,new WallInfo(At(start),At(end),glazed ? 2 : 8),head-sill,note,sill,glazed);
+        AddWall(level,new WallInfo(At(start),At(end),glazed ? 2 : 8),head-sill,note,sill,glazed,
+            glazed ? null : "Pale concrete");
     }
 
     private WallType GlazingType(WallType basis)
@@ -213,8 +280,27 @@ internal sealed class Model(Document doc, Geometry data)
         return type;
     }
 
+    private WallType FinishType(WallType basis, string finish)
+    {
+        var key = (finish,basis.Id);
+        if (finishTypes.TryGetValue(key,out var type)) return type;
+        var materialName = "City Hall - " + finish;
+        var material = All<Material>().FirstOrDefault(item=>item.Name == materialName)
+            ?? (Material)doc.GetElement(Material.Create(doc,materialName));
+        material.Color = finish == "Dark stone"
+            ? new Autodesk.Revit.DB.Color(63,66,69) : new Autodesk.Revit.DB.Color(216,207,187);
+        var typeName = $"{basis.Name} - {finish}";
+        type = All<WallType>().FirstOrDefault(item=>item.Name==typeName)
+            ?? (WallType)basis.Duplicate(typeName);
+        using var structure = type.GetCompoundStructure();
+        structure.SetMaterialId(0,material.Id);
+        type.SetCompoundStructure(structure);
+        finishTypes.Add(key,type);
+        return type;
+    }
+
     private void AddWall(Level level, WallInfo input, double height, string note,
-        double offset = 0, bool glazed = false)
+        double offset = 0, bool glazed = false, string? finish = null)
     {
         if (!widths.TryGetValue(input.Width, out var type))
         {
@@ -232,6 +318,7 @@ internal sealed class Model(Document doc, Geometry data)
         }
         var axis = Line.CreateBound(Pt(input.A,level.ProjectElevation),Pt(input.B,level.ProjectElevation));
         if (glazed) type = GlazingType(type);
+        else if (finish is not null) type = FinishType(type,finish);
         var wall = Wall.Create(doc, axis, type.Id, level.Id, height,offset,false,false);
         WallUtils.DisallowWallJoinAtEnd(wall,0);
         WallUtils.DisallowWallJoinAtEnd(wall,1);

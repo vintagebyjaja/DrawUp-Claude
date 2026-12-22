@@ -37,11 +37,12 @@ The Theater Row PDFs depict a separate building.
 
 The tower façade has editable glazed panels and opaque piers bounded by the
 base-DXF jamb stations. Typical sill and head assumptions are 2 ft 6 in and
-7 ft 6 in above floor. Level 01 uses a taller provisional storefront band.
-Glazing is modeled as separate generic walls with a transparent material.
-The actual glazing heights, entrance, podium footprint, projecting structure,
-and roof and parapet geometry still need field verification.
-
+7 ft 6 in above floor. The street photo informs the three-level dark base,
+recessed glass entry, canopy, repeated projecting tower bands, grouped piers
+and roof cornice. The entrance is placed on the west short face as a modeling
+assumption. The model keeps the documented plan control footprint. Verify
+entrance orientation, any podium extensions, heights, profiles and materials
+in the field. Glazing is modeled as generic walls with transparent material.
 The sheets are title-blockless. RCP and finish sheets are starter views for
 field notes. Verify view range, cropping and visibility after generation.
 Run this revised generator in a fresh project and save the result as a new
