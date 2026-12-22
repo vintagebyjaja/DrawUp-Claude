@@ -44,9 +44,10 @@ public sealed class Build : IExternalCommand
     }
 }
 
-internal sealed record Geometry(WallInfo[] Core, double[][][] Shafts, double[][][] Stairs, PlanInfo[] Plans);
+internal sealed record Geometry(WallInfo[] Core, double[][][] Shafts, double[][][] Stairs, PlanInfo[] Plans, WindowBay[] Windows);
 internal sealed record WallInfo(double[] A, double[] B, double Width);
-internal sealed record PlanInfo(int Number, WallInfo[] Walls, double[][][] Furniture);
+internal sealed record PlanInfo(int Number, WallInfo[] Walls, WallInfo[] PerimeterPartitions);
+internal sealed record WindowBay(int Side, double Start, double End);
 
 internal sealed class Model(Document doc, Geometry data)
 {
@@ -55,6 +56,7 @@ internal sealed class Model(Document doc, Geometry data)
     private Phase future = null!;
     private FloorType floorType = null!;
     private ElementId? projectDatumLevelType;
+    private WallType? glazingType;
     private static readonly double[][] perimeter = [[0,0],[1824,0],[1824,1056],[0,1056]];
 
     private IEnumerable<T> All<T>() where T : Element =>
@@ -80,18 +82,15 @@ internal sealed class Model(Document doc, Geometry data)
             AddSlab(level, n);
             foreach (var wall in data.Core) AddWall(level, wall, height, "Base DXF core. Repeated vertically for field verification.");
             if (source is not null)
+            {
                 foreach (var wall in source.Walls) AddWall(level, wall, height,
                     $"Level {n:00} source DWG. Wall axis inferred from CAD faces.");
-            for (int e = 0; e < perimeter.Length; e++)
-                AddWall(level, new WallInfo(perimeter[e], perimeter[(e+1)%perimeter.Length], 8),
-                    height, "Typical tower perimeter reference. Verify façade and podium dimensions.");
+                foreach (var wall in source.PerimeterPartitions) AddWall(level, wall, height,
+                    $"Level {n:00} existing plan PDF. Registered partition trace with nominal 5 in thickness.");
+            }
+            AddFacade(level, n, height);
             AddPlan(floor, level, id, "FLOOR PLAN", $"A1-{n:00}", existing);
             AddPlan(rcp, level, id, "REFLECTED CEILING PLAN", $"A2-{n:00}", existing);
-            var furniture = AddPlan(floor, level, id, "FURNITURE PLAN", $"A3-{n:00}", existing);
-            if (source is not null)
-                foreach (var pair in source.Furniture)
-                    if (Pt(pair[0], z).DistanceTo(Pt(pair[1], z)) > doc.Application.ShortCurveTolerance)
-                        doc.Create.NewDetailCurve(furniture, Line.CreateBound(Pt(pair[0], z), Pt(pair[1], z)));
             AddPlan(floor, level, id, "FINISH PLAN", $"A4-{n:00}", existing);
             AddPlan(floor, level, id, "DEMOLITION PLAN", $"AD-{n:00}", future);
         }
@@ -160,7 +159,62 @@ internal sealed class Model(Document doc, Geometry data)
         element.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.Set(note);
     }
 
-    private void AddWall(Level level, WallInfo input, double height, string note)
+    private void AddFacade(Level level, int number, double height)
+    {
+        // Plan jambs control the repeat. Heights are approximate and based on the photo.
+        var sill = number == 1 ? 0.5 : 2.5;
+        var head = number == 1 ? 11.5 : 7.5;
+        for (int side = 0; side < perimeter.Length; side++)
+        {
+            var a = perimeter[side];
+            var b = perimeter[(side+1)%perimeter.Length];
+            const string note = "Existing façade. Plan jamb spacing from base DXF. Vertical dimensions provisional.";
+            AddWall(level,new WallInfo(a,b,8),sill,note);
+            AddWall(level,new WallInfo(a,b,8),height-head,note,head);
+            var bays = data.Windows.Where(bay => bay.Side == side).OrderBy(bay => bay.Start);
+            var previous = 0.0;
+            var length = side % 2 == 0 ? 1824 : 1056;
+            foreach (var bay in bays)
+            {
+                AddFacadeSpan(level,side,previous,bay.Start,sill,head,note,false);
+                AddFacadeSpan(level,side,bay.Start,bay.End,sill,head,note,true);
+                previous = bay.End;
+            }
+            AddFacadeSpan(level,side,previous,length,sill,head,note,false);
+        }
+    }
+
+    private void AddFacadeSpan(Level level, int side, double start, double end,
+        double sill, double head, string note, bool glazed)
+    {
+        if ((end-start)/12 <= doc.Application.ShortCurveTolerance) return;
+        double[] At(double station) => side switch
+        {
+            0 => [station,0], 1 => [1824,station], 2 => [station,1056], _ => [0,station]
+        };
+        AddWall(level,new WallInfo(At(start),At(end),glazed ? 2 : 8),head-sill,note,sill,glazed);
+    }
+
+    private WallType GlazingType(WallType basis)
+    {
+        if (glazingType is not null) return glazingType;
+        const string typeName = "City Hall - Existing Façade Glazing";
+        var type = All<WallType>().FirstOrDefault(item => item.Name == typeName)
+            ?? (WallType)basis.Duplicate(typeName);
+        const string materialName = "City Hall - Existing Glazing";
+        var material = All<Material>().FirstOrDefault(item => item.Name == materialName)
+            ?? (Material)doc.GetElement(Material.Create(doc, materialName));
+        material.Color = new Autodesk.Revit.DB.Color(126,168,194);
+        material.Transparency = 65;
+        using var structure = type.GetCompoundStructure();
+        structure.SetMaterialId(0,material.Id);
+        type.SetCompoundStructure(structure);
+        glazingType = type;
+        return type;
+    }
+
+    private void AddWall(Level level, WallInfo input, double height, string note,
+        double offset = 0, bool glazed = false)
     {
         if (!widths.TryGetValue(input.Width, out var type))
         {
@@ -177,7 +231,8 @@ internal sealed class Model(Document doc, Geometry data)
             widths.Add(input.Width, type);
         }
         var axis = Line.CreateBound(Pt(input.A,level.ProjectElevation),Pt(input.B,level.ProjectElevation));
-        var wall = Wall.Create(doc, axis, type.Id, level.Id, height,0,false,false);
+        if (glazed) type = GlazingType(type);
+        var wall = Wall.Create(doc, axis, type.Id, level.Id, height,offset,false,false);
         WallUtils.DisallowWallJoinAtEnd(wall,0);
         WallUtils.DisallowWallJoinAtEnd(wall,1);
         AsExisting(wall,note);
@@ -211,6 +266,13 @@ internal sealed class Model(Document doc, Geometry data)
         var name = $"{prefix} {kind} - {(phase.Id == existing.Id ? "EXISTING" : "DEMOLITION")}";
         if (kind == "DEMOLITION PLAN") name = $"{prefix} DEMOLITION PLAN";
         Configure(view,name,phase);
+        if (type.ViewFamily == ViewFamily.FloorPlan && prefix != "ROOF")
+        {
+            using var range = view.GetViewRange();
+            range.SetLevelId(PlanViewPlane.CutPlane, level.Id);
+            range.SetOffset(PlanViewPlane.CutPlane, 4);
+            view.SetViewRange(range);
+        }
         Sheet(view,number,name);
         return view;
     }

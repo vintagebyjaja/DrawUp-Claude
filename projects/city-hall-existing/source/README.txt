@@ -26,22 +26,26 @@ The CAD base plan locates six elevator cars and two stair enclosures. Their
 extents serve as provisional slab voids. Pit, overrun, hoistway clearance,
 landings, stairs and elevator equipment require field verification.
 
-Levels 12 through 17 include partition axes inferred from paired DWG wall
-faces and furniture guide lines from the source furniture layer. The original
-2005 floor CAD was used as a common series for consistent alignment; the
-later issued DWG copies and PDFs should be reconciled in the field. Partition
-locations, exact wall types, doors, ceilings and finishes require verification.
-Level 08 has an unscaled egress diagram. Other unsupported floors receive the
-core and tower envelope without transposing floor-specific partitions.
+Levels 12 through 17 include partitions inferred from paired DWG wall
+faces. Levels 12 and 17 additionally have perimeter room partitions traced
+from the existing plan PDFs and registered to the base DXF. The PDF traces
+use a nominal 5 in wall and preserve the depicted door gaps. The DWGs for
+Levels 13 through 16 primarily document the core-adjacent partitions and
+lack enough information to recreate their full room layouts. Level 08 has
+an unscaled egress diagram. Other floors receive the common core and shell.
 The Theater Row PDFs depict a separate building.
 
-The roof is represented by a provisional flat footprint with a 3 ft parapet.
-The podium footprint, cladding, glazing pattern, façade projections, roof
-equipment and construction assemblies require survey information. Elevations
-are orthographic exterior views created with section view types. The sheets
-are title-blockless and use phase labels in their titles. RCP and finish
-sheets are starter views for field notes. Their visibility and cropping should
-be verified after generation.
+The tower façade has editable glazed panels and opaque piers bounded by the
+base-DXF jamb stations. Typical sill and head assumptions are 2 ft 6 in and
+7 ft 6 in above floor. Level 01 uses a taller provisional storefront band.
+Glazing is modeled as separate generic walls with a transparent material.
+The actual glazing heights, entrance, podium footprint, projecting structure,
+and roof and parapet geometry still need field verification.
+
+The sheets are title-blockless. RCP and finish sheets are starter views for
+field notes. Verify view range, cropping and visibility after generation.
+Run this revised generator in a fresh project and save the result as a new
+RVT to retain the earlier model and any edits.
 
 The add-in was compiled against Revit 2026 API reference assemblies. Execute
 it locally to verify Revit element creation and save the RVT.
