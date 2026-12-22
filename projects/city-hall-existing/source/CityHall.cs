@@ -59,6 +59,8 @@ internal sealed class Model(Document doc, Geometry data)
     private WallType? glazingType;
     private readonly Dictionary<(string, ElementId), WallType> finishTypes = new();
     private const string PhotoBasis = "Photo-based exterior interpretation. Dimensions and finishes for field verification.";
+    private const double EntryElevation = 4;
+    private const int EntryRisers = 8;
     private static readonly double[][] perimeter = [[0,0],[1824,0],[1824,1056],[0,1056]];
 
     private IEnumerable<T> All<T>() where T : Element =>
@@ -74,10 +76,21 @@ internal sealed class Model(Document doc, Geometry data)
         var floor = All<ViewFamilyType>().First(t => t.ViewFamily == ViewFamily.FloorPlan);
         var rcp = All<ViewFamilyType>().First(t => t.ViewFamily == ViewFamily.CeilingPlan);
         var roofType = All<RoofType>().First(t => t.GetCompoundStructure() is not null);
+        var ground = GetOrCreateLevel("LEVEL 00 - GROUND", 0);
+        AddEntrySite(ground);
+        var sitePlan = AddPlan(floor, ground, "LEVEL 00", "SITE PLAN", "A0-00", existing);
+        using (var range = sitePlan.GetViewRange())
+        {
+            range.SetLevelId(PlanViewPlane.TopClipPlane, ground.Id);
+            range.SetOffset(PlanViewPlane.TopClipPlane, EntryElevation + .5);
+            range.SetLevelId(PlanViewPlane.CutPlane, ground.Id);
+            range.SetOffset(PlanViewPlane.CutPlane, EntryElevation + .25);
+            sitePlan.SetViewRange(range);
+        }
         for (int n = 1; n <= 17; n++)
         {
             var id = $"LEVEL {n:00}";
-            var z = n == 1 ? 0 : 15 + 9*(n-2);
+            var z = EntryElevation + (n == 1 ? 0 : 15 + 9*(n-2));
             var level = GetOrCreateLevel(id, z);
             var height = n == 1 ? 15 : 9;
             var source = data.Plans.FirstOrDefault(p => p.Number == n);
@@ -99,7 +112,7 @@ internal sealed class Model(Document doc, Geometry data)
             AddPlan(floor, level, id, "FINISH PLAN", $"A4-{n:00}", existing);
             AddPlan(floor, level, id, "DEMOLITION PLAN", $"AD-{n:00}", future);
         }
-        var roof = GetOrCreateLevel("ROOF", 159);
+        var roof = GetOrCreateLevel("ROOF", EntryElevation + 159);
         var outline = new CurveArray();
         foreach (var edge in Loop(perimeter, roof.ProjectElevation)) outline.Append(edge);
         var mapping = new ModelCurveArray();
@@ -119,11 +132,11 @@ internal sealed class Model(Document doc, Geometry data)
         var sx = XYZ.BasisX;
         var sy = XYZ.BasisY;
         Cut("LONGITUDINAL SECTION - EXISTING", "A6-01", new XYZ(76,44,0), sy, 90, 58);
-        Cut("TRANSVERSE SECTION - EXISTING", "A6-02", new XYZ(76,44,0), sx, 60, 90);
-        Cut("NORTH ELEVATION - EXISTING", "A5-01", new XYZ(76,102,0), -sy, 95, 115);
-        Cut("SOUTH ELEVATION - EXISTING", "A5-02", new XYZ(76,-14,0), sy, 95, 115);
+        Cut("TRANSVERSE SECTION - EXISTING", "A6-02", new XYZ(-34,44,0), sx, 65, 200);
+        Cut("NORTH ELEVATION - EXISTING", "A5-01", new XYZ(64,110,0), -sy, 105, 130);
+        Cut("SOUTH ELEVATION - EXISTING", "A5-02", new XYZ(64,-22,0), sy, 105, 130);
         Cut("EAST ELEVATION - EXISTING", "A5-03", new XYZ(166,44,0), -sx, 65, 175);
-        Cut("WEST ELEVATION - EXISTING", "A5-04", new XYZ(-14,44,0), sx, 65, 175);
+        Cut("WEST ELEVATION - EXISTING", "A5-04", new XYZ(-36,44,0), sx, 65, 200);
     }
 
     private Level GetOrCreateLevel(string requestedName, double elevation)
@@ -164,6 +177,32 @@ internal sealed class Model(Document doc, Geometry data)
     {
         if (element.ArePhasesModifiable()) element.CreatedPhaseId = existing.Id;
         element.get_Parameter(BuiltInParameter.ALL_MODEL_INSTANCE_COMMENTS)?.Set(note);
+    }
+
+    private void AddEntrySite(Level ground)
+    {
+        const string note = "Photo-based entry approach. Field verify grade, stair dimensions and accessibility.";
+        // The site is limited to the arrival edge of the building.
+        AddSiteSlab(ground,-360,0,-180,1236,0,note + " Ground paving.");
+        AddSiteSlab(ground,-96,0,168,888,EntryElevation,note + " Entry landing.");
+        for (int step = 1; step < EntryRisers; step++)
+        {
+            var end = -96 - (EntryRisers-1-step)*12;
+            AddSiteSlab(ground,end-12,end,168,888,step*EntryElevation/EntryRisers,
+                note + $" Tread {step}.");
+        }
+        for (int side = 0; side < perimeter.Length; side++)
+            AddWall(ground,new WallInfo(perimeter[side],perimeter[(side+1)%perimeter.Length],12),
+                EntryElevation,note + " Plinth below Level 01.",finish:"Dark stone");
+    }
+
+    private void AddSiteSlab(Level level, double x0, double x1, double y0, double y1,
+        double height, string note)
+    {
+        var footprint = Loop([[x0,y0],[x1,y0],[x1,y1],[x0,y1]],level.ProjectElevation);
+        var slab = Floor.Create(doc,new List<CurveLoop> { footprint },floorType.Id,level.Id);
+        slab.get_Parameter(BuiltInParameter.FLOOR_HEIGHTABOVELEVEL_PARAM).Set(height);
+        AsExisting(slab,note);
     }
 
     private void AddPodium(Level level, int number, double height)
@@ -391,7 +430,7 @@ internal sealed class Model(Document doc, Geometry data)
         t.BasisY = XYZ.BasisZ;
         t.BasisZ = direction;
         var box = new BoundingBoxXYZ { Transform=t,Min=new XYZ(-halfWidth,-5,0),
-            Max=new XYZ(halfWidth,170,depth) };
+            Max=new XYZ(halfWidth,175,depth) };
         var type = All<ViewFamilyType>().First(v=>v.ViewFamily==ViewFamily.Section);
         var view = ViewSection.CreateSection(doc,type.Id,box);
         Configure(view,name,existing);

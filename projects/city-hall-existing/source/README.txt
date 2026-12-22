@@ -16,8 +16,11 @@ The build uses the Revit 2026 assemblies installed on your workstation.
    Existing Conditions and select the RVT save location.
 
 
-Level 01 is the local datum. Level 02 is +15 ft, Levels 03 through 17 increase
-by 9 ft per floor, and the assumed roof level is +159 ft. These are provisional
+Ground is the local 0 ft datum. Level 01 is +4 ft and Level 02 is +19 ft.
+Levels 03 through 17 increase by 9 ft per floor; the assumed roof is +163 ft.
+The Level 00 site view includes a limited front sidewalk, landing and eight
+6 in rises modeled as stepped slabs with 12 in treads. Verify grades, railings,
+stair dimensions and accessible approaches in the field. These are provisional
 floor-to-floor heights for field verification. Model geometry is Existing.
 Demolition sheets are ready for marking. No proposed construction is modeled.
 
